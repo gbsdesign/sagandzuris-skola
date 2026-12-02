@@ -19,6 +19,9 @@
   --font-serif-ge: "SG Old Script", "SG LitMtavr", "Noto Serif Georgian", Georgia, serif;
   /* the app's font everywhere (see „SG LitMtavr“ below) */
   --font-sans: "SG LitMtavr", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  /* `font-serif` / `font-mono` too (titles in the library, lives, ancestors, calendar…), so every Georgian letter is LitMtavr */
+  --font-serif: "SG Old Script", "SG LitMtavr", "Noto Serif Georgian", Georgia, serif;
+  --font-mono: "SG LitMtavr", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ხუცური (utils/khutsuri.ts): the nuskhuri fonts of the „საღვთისმსახურო წიგნები“ app, moved onto the Unicode Georgian
@@ -68,6 +71,7 @@
 html.khutsuri {
   --font-sans: "SG Nuskhuri", "SG Asomtavruli", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
   --font-serif-ge: "SG Nuskhuri", "SG Asomtavruli", "Noto Serif Georgian", Georgia, serif;
+  --font-serif: var(--font-serif-ge);
 }
 html.khutsuri .galoba-font { font-family: var(--font-sans); }
 html.khutsuri :is(h1, h2, h3) { font-family: "SG Asomtavruli", var(--font-serif-ge); }
