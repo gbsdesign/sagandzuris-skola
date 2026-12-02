@@ -23,6 +23,63 @@
    letters (scripts/fonts/build-sg-nuskhuri.py). They hold only Georgian letters and punctuation — digits and Latin come
    from the next font. Downloaded only when ხუცური is on (the profile's switch) or an old-script letter is shown. */
 @font-face {
+  font-family: "Try DM Themestia";
+  src: url("/fonts/try/dm-themestia.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try GL Venuri";
+  src: url("/fonts/try/gl-venuri.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try GL Parizuli";
+  src: url("/fonts/try/gl-parizuli.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try Rajavi Vazi";
+  src: url("/fonts/try/rajavi-vazi.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try TF Mecomicse";
+  src: url("/fonts/try/mecomicse.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try TF Mecomicse";
+  src: url("/fonts/try/mecomicse-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try Geo Katerina";
+  src: url("/fonts/try/geo-katerina.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try Geo Xozo";
+  src: url("/fonts/try/geo-xozo.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try Klivlendi";
+  src: url("/fonts/try/klivlendi.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try LitMtavr";
+  src: url("/fonts/try/litmtavr.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try Geo XucurNusx";
+  src: url("/fonts/try/geo-xucurnusx.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: "Try DejaVu Serif";
   src: url("/fonts/try/dejavu-serif.woff2") format("woff2");
   font-display: swap;
@@ -32,9 +89,8 @@
   src: url("/fonts/try/freemono.woff2") format("woff2");
   font-display: swap;
 }
-/* the „სწავლა“ page's font switch (FontTry.tsx): the whole page, its chat too */
-.sg-font-dejavu, .sg-font-dejavu * { font-family: "Try DejaVu Serif", var(--font-sans) !important; }
-.sg-font-mono, .sg-font-mono * { font-family: "Try FreeMono", var(--font-sans) !important; }
+/* the „სწავლა“ page's font picker (FontTry.tsx): the whole page, its chat too */
+.sg-font-try, .sg-font-try * { font-family: var(--try-font), var(--font-sans) !important; }
 @font-face {
   font-family: "SG Nuskhuri";
   src: url("/fonts/sg-nuskhuri.woff") format("woff");
