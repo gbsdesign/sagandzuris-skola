@@ -47,7 +47,14 @@ export const HomePage: React.FC<HomePageProps> = ({ logoUrl }) => {
   const slot = useSayingSlot();
   const access = useAccess();
   return (
-    <div className="relative overflow-hidden px-5 py-8 sm:px-10 sm:py-12 text-center flex flex-col items-center text-[#2a2017]">
+    <div className="relative isolate overflow-hidden px-5 py-8 sm:px-10 sm:py-12 text-center flex flex-col items-center text-[#2a2017]">
+      {/* the user's flag photo behind the whole home page, exactly as he sent it (2026-12-03) — no filter, no tint */}
+      <img
+        src="/home/795582799_1396253556022097_3754741415568010682_n.jpg"
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 w-full h-full object-cover"
+      />
       {/* School logo straight on the parchment (multiply drops its white background), vine ornament under it */}
       <PlateScatter />
       {/* the day card (today's saints + the reviews due) was taken off at the user's wish (2026-11-06: „მოხსენი, ეს არ
