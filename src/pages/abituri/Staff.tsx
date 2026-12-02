@@ -17,7 +17,7 @@ const loadAbcjs = () =>
     .catch(e => { loading = null; throw e; })); // offline before it was cached: try again next time
 
 // the lesson's own serif: in it „წ“ (წ.5) is clearly not „ნ“
-const HEAD = 'X:1\n%%annotationfont "Noto Serif Georgian" 12\n%%vocalfont "Noto Serif Georgian" 13\n';
+const HEAD = 'X:1\n%%annotationfont "SG LitMtavr" 12\n%%vocalfont "SG LitMtavr" 13\n';
 
 interface Sound { at: number; len: number; midi: number; char: number }
 

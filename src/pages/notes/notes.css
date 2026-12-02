@@ -18,7 +18,7 @@
   /* a turned iPhone: the page keeps clear of the notch at the sides; the strips there get the page's colour */
   left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);
   box-shadow:0 0 0 max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)) var(--ground);
-  font-family:"Noto Sans Georgian","BPG Arial","Sylfaen",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  font-family:"SG LitMtavr","Noto Sans Georgian","BPG Arial","Sylfaen",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   transition:background .4s;animation:np-in .32s cubic-bezier(.2,.8,.2,1)
 }
 @keyframes np-in{from{opacity:0;transform:scale(.985)}}

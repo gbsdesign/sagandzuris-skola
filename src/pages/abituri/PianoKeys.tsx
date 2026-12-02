@@ -38,7 +38,7 @@ export const PianoKeys: React.FC<KeysSpec> = ({ from = 'C4', to = 'C5', mark = [
                 />
                 <text
                   x={i * W + W / 2} y={H - 16} textAnchor="middle" fontSize={13} fontWeight={700}
-                  fill={on ? '#7a2028' : '#8a7a6a'} fontFamily='"Noto Sans Georgian", sans-serif'
+                  fill={on ? '#7a2028' : '#8a7a6a'} fontFamily='"SG LitMtavr", "Noto Sans Georgian", sans-serif'
                 >
                   {SYL[WHITE.indexOf(m % 12)]}
                 </text>
