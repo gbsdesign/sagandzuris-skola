@@ -22,6 +22,12 @@
   name shown anywhere goes through `kaName()` (`src/utils/georgianName.ts`), which spells Latin (Google) names in Georgian
   letters. The reading hooks (`useClasses`, `useDirectChat`, `useClassChat`, `directory.shownName`) already do it; any new place
   that shows `user.displayName` or a stored name wraps it in `kaName()`.
+- **The app's font is LitMtavr everywhere (the user's rule, 2026-12-03: „lit mtavr იყოს საგანძურის აპის ფონტი ყველგან აბსოლუტურად“).**
+  `@font-face "SG LitMtavr"` (`public/fonts/sg-litmtavr.woff2`, preloaded in `index.html`) is first in `--font-sans` and in
+  `--font-serif-ge` (after „SG Old Script“, so old-script letters stay the app's alphabet), in `.galoba-font` and the notes page's
+  font; Georgian letters only — digits and Latin come from the next font. Made from LitMtavrPS of his Drive folder „ფონტები
+  (Claude-ისთვის — არ წაშალო)“: an old-keyboard font moved onto the Georgian letters, shapes untouched. Never name another font for
+  app text; ხუცური still swaps it. The frozen games' print kits keep their own fonts until the user opens the games again.
 - **The games are frozen (the user's rule, 2026-11-20: „თამაშებს არ შეეხო … თამაშებს არ ვავითარებთ სანამ არ გეტყვი მე“).** Don't
   develop, restyle or fix anything in the games — the hub, any game's page, rooms, print kits, their data — until the user says
   so himself. A flaw seen there is only written down for him. (A change elsewhere that would break a game must still keep it working.)
