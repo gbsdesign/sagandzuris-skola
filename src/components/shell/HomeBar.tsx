@@ -49,7 +49,7 @@ export const HomeBarView: React.FC<{
   logoUrl: string; count: number; onBell: () => void; menu?: React.ReactNode;
   onSearch?: () => void; onProfile?: () => void; photo?: string;
 }> = ({ logoUrl, count, onBell, menu, onSearch, onProfile, photo }) => (
-  <header className="safe-top lg:hidden">
+  <header className="safe-top relative z-[2] lg:hidden">
     <div className="relative mx-auto flex w-full max-w-4xl items-center gap-2 px-4 pt-3.5 pb-2.5 max-[389px]:gap-1.5 max-[389px]:px-3">
       <img src={logoUrl} alt="საგანძურის სკოლის ლოგო" className="size-tap shrink-0 rounded-field bg-surf object-cover max-[389px]:size-10" referrerPolicy="no-referrer" />
       {/* the 🔔 stands right by the logo, before the name (2026-11-22, the user's mark on the screenshot) */}
