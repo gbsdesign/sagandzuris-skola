@@ -23,6 +23,19 @@
    letters (scripts/fonts/build-sg-nuskhuri.py). They hold only Georgian letters and punctuation — digits and Latin come
    from the next font. Downloaded only when ხუცური is on (the profile's switch) or an old-script letter is shown. */
 @font-face {
+  font-family: "Try DejaVu Serif";
+  src: url("/fonts/try/dejavu-serif.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Try FreeMono";
+  src: url("/fonts/try/freemono.woff2") format("woff2");
+  font-display: swap;
+}
+/* the „სწავლა“ page's font switch (FontTry.tsx): the whole page, its chat too */
+.sg-font-dejavu, .sg-font-dejavu * { font-family: "Try DejaVu Serif", var(--font-sans) !important; }
+.sg-font-mono, .sg-font-mono * { font-family: "Try FreeMono", var(--font-sans) !important; }
+@font-face {
   font-family: "SG Nuskhuri";
   src: url("/fonts/sg-nuskhuri.woff") format("woff");
   font-display: swap;

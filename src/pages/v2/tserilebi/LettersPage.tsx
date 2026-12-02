@@ -44,6 +44,7 @@ import { askConfirm } from '../../../components/ui/kit';
 import { shownName, useDirectory } from '../../../utils/directory';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../../../firebase';
+import { FontTry, tryFontClass, useTryFont } from './FontTry';
 import chatBubblesGold from '../../../assets/images/chat-bubbles-gold.png';
 
 /** the staff's uids (admins/{email}.userId) — an admin's list leaves them out of „every member“ */
@@ -160,6 +161,7 @@ export const LettersPage: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
   const { groups: psalterGroups } = useMyPsalterGroups(uid);
   const psalterOn = psalterGroups.length > 0 && access.section('medavitneoba') === 'open';
   const [psalterOpen, setPsalterOpen] = useState(false);
+  const [tryFont, setTryFont] = useTryFont();
   const nameHold = useLongPress(() => { if (moreFor) setMoreOf(moreFor); });
   const assistantOn = useAssistantAllowed();
   // members a superadmin deleted from the school: out of every list
@@ -705,6 +707,7 @@ export const LettersPage: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
           </>
         )}
       />
+      <FontTry value={tryFont} onChange={setTryFont} />
       {psalterOn && psalterOpen && !overview && (
         <React.Suspense fallback={<Waiting field={false} rows={3} quiet />}>
           <PsalterFold />
@@ -786,7 +789,7 @@ export const LettersPage: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
   );
 
   return (
-    <div className={cx('w-full lg:grid lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-4 lg:h-[calc(100dvh-7rem)]')}>
+    <div className={cx('w-full lg:grid lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-4 lg:h-[calc(100dvh-7rem)]', tryFontClass(tryFont))}>
       <div className={cx(open ? 'hidden lg:block' : 'block', 'lg:min-h-0 lg:flex lg:flex-col')}>{list}</div>
       <div className={cx(open ? 'block' : 'hidden lg:block', 'min-w-0 h-[calc(100dvh-1rem)] lg:h-full')}>{pane}</div>
 
