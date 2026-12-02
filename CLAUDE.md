@@ -317,7 +317,11 @@
   take, cut by the output lag, goes to the pearls' store as `studio~<vid>` (no rules change). The class's teacher ticks whose
   takes go in, hears them together and „კლასის ჩატში“ sends one mixed MP3 (made in the browser) as a voice message.
 - **Song albums** (2026-10-29; chants later): 329 albums from Drive „ფოლკლორის ცენტრი“ under the songs map („ალბომები“),
-  3 534 sure takes in their songs; each album opened per member by admins — 🎧 / ⬇ apart (`data/albumAccess.ts`). Its „სხვა“
+  3 534 sure takes in their songs; each album opened per member by admins — 🎧 / ⬇ apart (`data/albumAccess.ts`). **Since
+  2026-12-02** (the user: „ალბომები გამოაჩინე ღილაკით რომ შემეძლოს ჩართვა გამორთვა“; his picks: both a main switch and one per
+  album, listening and saving together) ⚙ „სკოლა → ალბომები“ has the main switch „ყველა ალბომი ყველა წევრს“
+  (`settings/albumAccess.every`) and each album's row is a switch (on = 🎧 + ⬇, off = hidden); a member's own list works the
+  same way. Its „სხვა“
   folder (same day): two albums under the მთქმელი map and „მელექსეები“ in a region (`maps/Reciters.tsx`), an instrument with
   recordings opens a window (`views/SakravebiView.tsx`); details in `src/data/CLAUDE.md`.
 - **Folk songs map** (`data/songsData.ts`, `components/maps/GeorgiaMap.tsx`; on top of the map, for everyone, the Folklore
