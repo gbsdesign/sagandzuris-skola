@@ -94,7 +94,14 @@ const rise = (i: number): React.CSSProperties => ({ animationDelay: `${i * 45}ms
 
 export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, more, children }) => (
   // -mt-0.5: the app frame gives the home 4px under its bar, the boards 2px
-  <div className="mx-auto -mt-0.5 flex w-full max-w-lg flex-col gap-3">
+  <div className="relative z-[1] mx-auto -mt-0.5 flex w-full max-w-lg flex-col gap-3">
+    {/* the user's flag photo behind the whole home page, exactly as he sent it (2026-12-03) — no filter, no tint */}
+    <img
+      src="/home/795582799_1396253556022097_3754741415568010682_n.jpg"
+      alt=""
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-[1] h-full w-full object-cover"
+    />
     {/* one saying, changing every quarter hour: a quiet card, a large faint quote mark in its lower corner (under the short
         author's line, so it never lies under the words) */}
     <figure className="sg-up relative m-0 flex shrink-0 flex-col gap-1.5 overflow-hidden rounded-card bg-surf px-5 py-4" style={rise(0)}>
