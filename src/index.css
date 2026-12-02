@@ -36,6 +36,15 @@
   font-display: swap;
   unicode-range: U+10A0-10FF, U+1C90-1CBF;
 }
+/* LitMtavr's letters are all capitals of one height with tight sides, and it has no bold of its own (the browser thickens it),
+   so words ran together (the user, 2026-12-03: „კარგად არ იკითხება … შეხედე დაშორებებს“): a little air between letters, a
+   little more for bold text — the shapes stay untouched */
+@layer base {
+html:not(.khutsuri) body { letter-spacing: 0.03em; word-spacing: 0.08em; }
+html:not(.khutsuri) :where(b, strong, h1, h2, h3, h4, th, .font-medium, .font-semibold, .font-bold, .font-extrabold, .font-black) {
+  letter-spacing: 0.05em;
+}
+}
 @font-face {
   font-family: "SG Nuskhuri";
   src: url("/fonts/sg-nuskhuri.woff") format("woff");
