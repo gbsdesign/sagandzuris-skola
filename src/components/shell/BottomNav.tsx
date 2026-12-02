@@ -134,7 +134,7 @@ export const DeskBarView: React.FC<{
 }> = ({ logoUrl, items, active: on, unread, onGo: go, onSearch, bell, onBell }) => {
   const [query, setQuery] = useState('');
   return (
-    <header className="sg-desk hidden border-b border-line bg-surf lg:block">
+    <header className="sg-desk relative z-[2] hidden border-b border-line bg-surf lg:block">
       <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-6">
         <img src={logoUrl} alt="საგანძურის სკოლის ლოგო" className="size-tap shrink-0 rounded-field bg-surf object-cover" referrerPolicy="no-referrer" />
         <span className="mr-3 shrink-0 text-head font-bold tracking-tight whitespace-nowrap">საგანძურის სკოლა</span>
