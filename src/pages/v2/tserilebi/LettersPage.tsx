@@ -44,6 +44,7 @@ import { askConfirm } from '../../../components/ui/kit';
 import { shownName, useDirectory } from '../../../utils/directory';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../../../firebase';
+import chatBubblesGold from '../../../assets/images/chat-bubbles-gold.png';
 
 /** the staff's uids (admins/{email}.userId) — an admin's list leaves them out of „every member“ */
 const useStaffUids = (on: boolean) => {
@@ -576,7 +577,7 @@ export const LettersPage: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
   const openCls = openClassId ? known.find(c => c.id === openClassId) : null;
   const pane = !open ? (
     <div className="flex h-full flex-col items-center justify-center gap-3 rounded-card bg-surf px-8 text-center">
-      <Dot icon={<MessageCircle />} size={40} />
+      <img src={chatBubblesGold} alt="" width={96} height={96} className="h-24 w-24 object-contain" draggable={false} />
       <p className="text-head font-bold">აირჩიეთ ჩათი</p>
     </div>
   ) : openClassId ? (
