@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, Church, NotebookPen, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Church, type LucideIcon } from 'lucide-react';
+import { ChalkboardTeacher } from '../../../icons/phosphorShim';
 import { Press, cx, FOCUS, FOCUS_IN } from '../../../components/ui2';
 
 // The new look's home page. Since 2026-11-22 it has no vine and no grapes (the user: „ყურძენი და ხე მოაცილო, თანამედროვე
@@ -127,7 +128,7 @@ export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, mo
         <span aria-hidden="true" className="pointer-events-none absolute -right-8 -bottom-14 -z-1 size-32 rounded-full border border-white/12" />
 
         <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-field bg-white/15 ring-1 ring-white/25 backdrop-blur-md [&_svg]:size-[22px]">
-          <NotebookPen strokeWidth={2} />
+          <ChalkboardTeacher strokeWidth={2} />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-title leading-tight font-bold tracking-[-0.01em]">სწავლა</span>
