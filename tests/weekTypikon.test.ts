@@ -17,19 +17,20 @@ test('every day of the week is served as its typikon sets it', () => {
     const rank = guessRank(iso, day, null);
     assert.equal(rank, wk.rank, iso);
     const sv = buildServices({ iso, day, tone: weekTone(day, cal[sun]), rank, patron: null, prev: cal[addDays(iso, -1)] });
-    for (const [id, items] of Object.entries(wk.services)) {
-      const s = sv.find(x => x.id === id);
-      assert.ok(s, `${iso}: no ${id}`);
-      const mine = s.steps.filter(st => !st.priest);
-      const missing = items.filter(it => typeof it === 'string' ? !mine.some(st => st.title.startsWith(it.slice(1).split('|')[0])) : false);
-      assert.deepEqual(missing, [], `${iso} ${id}: app steps not found`);
-      assert.equal(mine.length, items.length, `${iso} ${id}: ${items.length} steps named, ${mine.length} shown`);
-      for (const it of items) if (typeof it !== 'string' && it.rd) {
-        const st = mine.find(x => x.note === it.n && x.extras?.some(e => e.kind === 'readings'));
-        assert.ok(st, `${iso} ${id}: readings of „${it.k ?? it.t}“ not read`);
-      }
-      assert.ok(s.note?.includes('№685'), `${iso} ${id}: no typikon line`);
+    // the page shows the typikon's three parts (a vigil: the evening, the night's vigil, the day)
+    assert.deepEqual(sv.map(x => x.tab), wk.vigil
+      ? ['საღამოს მსახურება', 'ღამისთევის მსახურება', 'დღის მსახურება']
+      : ['საღამოს მსახურება', 'დილის მსახურება', 'დღის მსახურება'], iso);
+    const mine = sv.flatMap(x => x.steps).filter(st => !st.priest && !st.head);
+    const items = Object.values(wk.services).flat();
+    const missing = items.filter(it => typeof it === 'string' && !mine.some(st => st.title.startsWith(it.slice(1))));
+    assert.deepEqual(missing, [], `${iso}: app steps not found`);
+    assert.equal(mine.length, items.length, `${iso}: ${items.length} steps named, ${mine.length} shown`);
+    for (const it of items) if (typeof it !== 'string' && it.rd) {
+      assert.ok(mine.some(x => x.note === it.n && x.extras?.some(e => e.kind === 'readings')), `${iso}: readings of „${it.k ?? it.t}“ not read`);
     }
+    for (const x of sv) assert.ok(x.steps.some(st => st.head), `${iso} ${x.id}: no headings`);
+    assert.ok(sv.every(x => x.note?.includes('№685')), `${iso}: no typikon line`);
     // the priest's own parts stay
     assert.ok(sv.find(x => x.id === 'liturgy')!.steps.some(st => st.priest), `${iso}: the liturgy lost the priest's steps`);
   }

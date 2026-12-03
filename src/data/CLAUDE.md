@@ -542,5 +542,8 @@ evening in his temple = vespers alone (matins in the morning), „სხვა �
   PDF sets them; `utils/weekTypikon.ts` `applyWeekTypikon` lays them over the rules' services (`buildServices` = it over `buildByRules`):
   a step with `k` borrows the app step's texts (kanons, fixed texts, sedalens; not its troparia or readings), „=…“ keeps an app step,
   `rd` = readings in the calendar's form (`parseReadings`), `h` = grey detail lines (shown with `whitespace-pre-line`); the priest's
-  steps stay after the step they followed; `guessRank` takes the week's rank. Test `tests/weekTypikon.test.ts`. Other days still
+  steps stay after the step they followed; `guessRank` takes the week's rank. The page's tabs and headings follow the PDF too (`layout` in utils/weekTypikon.ts: „საღამოს მსახურება“ IX ჟამი · მწუხრის ჟამი · სერობის
+  ჟამი, „დილის მსახურება“ შუაღამის ჟამი · ცისკრის ჟამი · I ჟამი, „დღის მსახურება“ III · VI ჟამი · ლიტურგია; a vigil day: „საღამოს“ = IX ჟამი ·
+  მცირე მწუხრი, „ღამისთევის მსახურება“ = დიდი მწუხრი · დიდი ცისკარი · I ჟამი; the hours' tab joins the day's) — `Service.tab` names a tab,
+  `Step.head` is a heading (no number, nothing to open; both looks draw it). Test `tests/weekTypikon.test.ts`. Other days still
   follow the rules — the gaps the PDF showed (two saints' service, Wednesday's rank, the second saint's readings) are not fixed there.

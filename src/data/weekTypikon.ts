@@ -29,6 +29,8 @@ export interface WeekDay {
   rank: Rank;
   /** the rank as the typikon names it — the services' line */
   label: string;
+  /** a vigil: the evening is one service — „ღამისთევის მსახურება“ (great vespers, great matins, the first hour) */
+  vigil?: boolean;
   services: Partial<Record<WeekService, WeekItem[]>>;
 }
 
@@ -529,6 +531,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // პარასკევი, 21 ნოემბერი ძვ. სტ. — ყოვლადწმიდა ღვთისმშობლის ტაძრად მიყვანება
   '2026-12-04': {
     rank: 'great',
+    vigil: true,
     label: 'თორმეტთაგანი დღესასწაული · ღამისთევა · ხსნილი — თევზით',
     services: {
       vespers: [
@@ -753,6 +756,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // კვირა, 23 ნოემბერი ძვ. სტ. — ხმა II; დღესასწაულის შემდგომი დღე; მღვდელმოწამე გრიგოლ არქიმანდრიტი (პერაძე)
   '2026-12-06': {
     rank: 'vigil',
+    vigil: true,
     label: 'კვირის ღამისთევა, შეერთებული „დიდებამაღალიანის“ (III რანგი) მსახურებასთან · ხმა II',
     services: {
       vespers: [

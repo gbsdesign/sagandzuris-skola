@@ -70,11 +70,57 @@ const rebuild = (s: Service, items: WeekItem[], label: string): Service => {
 
 export const weekTypikonOf = (iso: string) => WEEK_TYPIKON[iso] ?? null;
 
+const PARISH = 'სამრევლო ტაძრებში არ აღესრულება';
+const head = (title: string, note?: string): Step => ({ title, who: [], head: true, ...(note ? { note } : {}) });
+/** the heading goes right before the step whose title starts so (its priest's opening stays above it) */
+const before = (steps: Step[], start: string, h: Step): Step[] => {
+  const at = steps.findIndex(st => !st.priest && !st.head && st.title.startsWith(start));
+  return at < 0 ? steps : [...steps.slice(0, at), h, ...steps.slice(at)];
+};
+/** everything from the step whose title starts so */
+
+/** the services laid out as the typikon prints the day: „საღამოს მსახურება: IX ჟამი — მწუხრის ჟამი — სერობის ჟამი“,
+ *  „დილის მსახურება: შუაღამის ჟამი — ცისკრის ჟამი — I ჟამი“, „დღის მსახურება: III ჟამი — VI ჟამი — საღმრთო ლიტურგია“;
+ *  a vigil: „საღამოს მსახურება: IX ჟამი — მცირე მწუხრი“, „ღამისთევის მსახურება: დიდი მწუხრი — დიდი ცისკარი — I ჟამი“ */
+const layout = (sv: Service[], vigil: boolean): Service[] => {
+  const of = (id: string) => sv.find(s => s.id === id);
+  const v = of('vespers'), m = of('matins'), h = of('hours'), l = of('liturgy');
+  if (!v || !m || !l) return sv;
+  const out: Service[] = [];
+  // the evening: the ninth hour first
+  const [ninthPart, vespersPart] = (() => {
+    const at = v.steps.findIndex(st => st.title.startsWith('მეცხრე ჟამი'));
+    if (at < 0) return [[], v.steps] as [Step[], Step[]];
+    // the ninth hour = its step and the priest's opening before it
+    return [v.steps.slice(0, at + 1), v.steps.slice(at + 1)] as [Step[], Step[]];
+  })();
+  const firstHour = (steps: Step[]) => before(steps, 'პირველი ჟამი', head('I ჟამი'));
+  if (vigil) {
+    out.push({ ...v, tab: 'საღამოს მსახურება', title: 'საღამოს მსახურება', steps: [head('IX ჟამი'), ...ninthPart, head('მცირე მწუხრი', 'ღამისთევის წინ')] });
+    out.push({
+      ...m, id: 'matins', tab: 'ღამისთევის მსახურება', title: 'ღამისთევის მსახურება', slot: v.slot, when: v.when,
+      steps: [head('დიდი მწუხრი'), ...vespersPart, head('დიდი ცისკარი'), ...firstHour(m.steps)],
+    });
+  } else {
+    out.push({
+      ...v, tab: 'საღამოს მსახურება', title: 'საღამოს მსახურება',
+      steps: [head('IX ჟამი'), ...ninthPart, head('მწუხრის ჟამი'), ...vespersPart, head('სერობის ჟამი', PARISH)],
+    });
+    out.push({ ...m, tab: 'დილის მსახურება', title: 'დილის მსახურება', steps: [head('შუაღამის ჟამი', PARISH), head('ცისკრის ჟამი'), ...firstHour(m.steps)] });
+  }
+  // the day: the third and sixth hours, then the Liturgy
+  const hours = h ? [...before(before(h.steps, 'მესამე ჟამი', head('III ჟამი')), 'მეექვსე ჟამი', head('VI ჟამი'))] : [];
+  out.push({ ...l, tab: 'დღის მსახურება', title: 'დღის მსახურება', steps: [...hours, head('წმ. იოანე ოქროპირის საღმრთო ლიტურგია'), ...l.steps] });
+  // anything else the day has (none this week) stays after
+  return [...out, ...sv.filter(s => !['vespers', 'matins', 'hours', 'liturgy'].includes(s.id))];
+};
+
 export const applyWeekTypikon = (iso: string, services: Service[]): Service[] => {
   const wk = WEEK_TYPIKON[iso];
   if (!wk) return services;
-  return services.map(s => {
+  const rebuilt = services.map(s => {
     const items = wk.services[s.id as WeekService];
     return items ? rebuild(s, items, wk.label) : s;
   });
+  return layout(rebuilt, !!wk.vigil);
 };

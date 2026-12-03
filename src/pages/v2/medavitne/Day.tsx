@@ -123,11 +123,19 @@ export const DayScreen: React.FC = () => {
       {/* the steps; the old script (ხუცური) turns this box's text */}
       <div key={String(d.oldOn)} ref={d.setFlowEl}>
         <Rows aria-label={d.service.title}>
-          {d.shown.map(({ s, i }, n) => {
+          {d.shown.map(({ s, i }, k) => {
+            // a section's heading (a week's typikon): no number, nothing to open
+            if (s.head) return (
+              <div key={`${d.tab}-${i}`} className="flex flex-col gap-0.5 px-3 pt-4 pb-2">
+                <span className="text-lead leading-snug font-bold text-wine wrap-break-word">{s.title}</span>
+                {s.note && <span className="text-meta leading-snug text-mut wrap-break-word">{s.note}</span>}
+              </div>
+            );
+            const n = d.shown.slice(0, k).filter(x => !x.s.head).length;
             const here = d.at === i;
             const past = d.at > i;
             const isOpen = open.includes(i);
-            const next = d.shown[n + 1];
+            const next = d.shown.slice(k + 1).find(x => !x.s.head);
             return (
               <div key={`${d.tab}-${i}`} ref={el => { rows.current[i] = el; }} className="flex scroll-mt-3 flex-col">
                 <div className="flex min-h-row items-center gap-1 py-1 pr-1.5 pl-1.5">
