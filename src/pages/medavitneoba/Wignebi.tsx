@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { CrossSolid } from '../../icons/phosphorShim';
 import {
   BookOpen, CalendarDays, ScrollText, Droplets, Music2, Sparkles, Clock, Feather, Music, Megaphone, Heart, Flame, Sunrise,
   Crown, ChevronRight, ChevronLeft, Minus, Plus, WifiOff, Loader2, Library, ScanText,
@@ -103,7 +104,7 @@ const Head: React.FC<{ kicker?: string; title: string; sub?: string }> = ({ kick
 const Ornament: React.FC = () => (
   <div className="mt-3 flex items-center justify-center gap-2.5 text-[#c9a35f]" aria-hidden>
     <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c9a35f]/70" />
-    <svg viewBox="0 0 16 22" className="w-3 h-4" fill="currentColor"><path d="M7 0h2v5h5v2H9v3h4v2H9v10H7V12H3v-2h4V7H2V5h5z" /></svg>
+    <CrossSolid className="w-3.5 h-3.5" />
     <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#c9a35f]/70" />
   </div>
 );
