@@ -1,5 +1,5 @@
 import React from 'react';
-import { Info } from 'lucide-react';
+import { Info, Pencil, Play } from 'lucide-react';
 import type { PlanRow } from '../../utils/aiPlan';
 import { Button, Card, Duo, Helper, Num, Row, Rows, TopBar } from '../ui2';
 import { Bottom } from './parts';
@@ -43,18 +43,9 @@ export const PlanView: React.FC<{
   </>
 );
 
-/** The boards' own pencil (18px). */
-const PencilMark: React.FC = () => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13.5 6.5 4 4" />
-  </svg>
-);
+/** The boards' pencil (18px), from the app's icon set. */
+const PencilMark: React.FC = () => <Pencil aria-hidden />;
 
 /** The boards' own play mark: outlined at 18px beside another button, filled and drawn at 16px on a lone wide button
  *  (the kit sizes every button icon 18px, so the filled one's box is widened to draw it at 16). */
-export const PlayMark: React.FC<{ filled?: boolean }> = ({ filled }) => (
-  <svg aria-hidden="true" viewBox={filled ? '-1.5 -1.5 27 27' : '0 0 24 24'} fill={filled ? 'currentColor' : 'none'} stroke="currentColor"
-    strokeWidth={filled ? 1.5 : 2} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M8.5 5.5v13l10.5-6.5z" />
-  </svg>
-);
+export const PlayMark: React.FC<{ filled?: boolean }> = ({ filled }) => <Play aria-hidden fill={filled ? 'currentColor' : undefined} />;
