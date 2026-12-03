@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BookOpen, BookOpenText, ChevronDown, Clapperboard, Dice4, Feather, GraduationCap, Guitar, Library, MapPin, Mic, Music, type LucideIcon,
+  BookOpenText, ChevronDown, Church, Clapperboard, Feather, GraduationCap, Guitar, Library, Mic, Music, Puzzle, type LucideIcon,
 } from 'lucide-react';
+import { HandsPraying } from '../../icons/phosphorShim';
 import { useNavigation } from '../../context';
 import { useAccess } from '../../hooks/useAccess';
 import type { SectionId } from '../../data/sections';
@@ -24,12 +25,12 @@ const ITEMS: Item[] = [
   { id: 'simghera', label: 'სიმღერა', Icon: Mic, tone: 'bg-leaf', section: 'simghera' },
   { id: 'sakravebi', label: 'საკრავები', Icon: Guitar, tone: 'bg-clay', section: 'sakravebi' },
   { id: 'medavitneoba', label: 'მედავითნეობა', Icon: BookOpenText, tone: 'bg-plum', section: 'medavitneobaTopic' },
-  { id: 'lotsvani', label: 'ლოცვანი', Icon: BookOpen, tone: 'bg-gold', section: 'biblioteka' },
+  { id: 'lotsvani', label: 'ლოცვანი', Icon: HandsPraying, tone: 'bg-gold', section: 'biblioteka' },
   { id: 'mtkmeli', label: 'მთქმელი', Icon: Feather, tone: 'bg-sea', section: 'mtkmeli' },
-  { id: 'tadzrebi', label: 'ტაძრები', Icon: MapPin, tone: 'bg-clay', section: 'eklesiebi' },
+  { id: 'tadzrebi', label: 'ტაძრები', Icon: Church, tone: 'bg-clay', section: 'eklesiebi' },
   { id: 'biblioteka', label: 'ბიბლიოთეკა', Icon: Library, tone: 'bg-leaf', section: 'biblioteka' },
   { id: 'videoteka', label: 'ვიდეოთეკა', Icon: Clapperboard, tone: 'bg-plum', section: 'videoebi' },
-  { id: 'sakhaliso', label: 'სახალისო', Icon: Dice4, tone: 'bg-sea', section: 'tamashebi' },
+  { id: 'sakhaliso', label: 'სახალისო', Icon: Puzzle, tone: 'bg-sea', section: 'tamashebi' },
   { id: 'abituri', label: 'აბიტური', Icon: GraduationCap, tone: 'bg-wine' },
 ];
 
