@@ -29,6 +29,8 @@ export interface WeekDay {
   rank: Rank;
   /** the rank as the typikon names it — the services' line */
   label: string;
+  /** the rank as the day card's line says it (in place of the app's own rank word) */
+  short: string;
   /** a vigil: the evening is one service — „ღამისთევის მსახურება“ (great vespers, great matins, the first hour) */
   vigil?: boolean;
   services: Partial<Record<WeekService, WeekItem[]>>;
@@ -56,6 +58,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // ორშაბათი, 17 ნოემბერი ძვ. სტ. — დიდმოწამე მიქაელ-გობრონი და წმ. გრიგოლ საკვირველთმოქმედი
   '2026-11-30': {
     rank: 'simple',
+    short: '„ორი წმიდის“ მსახურება',
     label: '„ორი წმიდის“ მსახურება (II რანგი)',
     services: {
       vespers: [
@@ -193,6 +196,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // სამშაბათი, 18 ნოემბერი ძვ. სტ. — მოწამენი პლატონი, რომანოზი და სხვანი
   '2026-12-01': {
     rank: 'simple',
+    short: '„მცირე წმიდის“ მსახურება',
     label: '„მცირე წმიდის“ მსახურება (I რანგი)',
     services: {
       vespers: [
@@ -310,6 +314,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // ოთხშაბათი, 19 ნოემბერი ძვ. სტ. — ღირსი ილარიონ ქართველი
   '2026-12-02': {
     rank: 'doxology',
+    short: 'დიდებამაღალიანი',
     label: '„დიდებამაღალიანის“ მსახურება (III რანგი)',
     services: {
       vespers: [
@@ -424,6 +429,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // ხუთშაბათი, 20 ნოემბერი ძვ. სტ. — ტაძრად მიყვანების წინადღესასწაული
   '2026-12-03': {
     rank: 'simple',
+    short: 'წინადღესასწაული · „ორი წმიდის“',
     label: 'წინადღესასწაული · „ორი წმიდის“ მსახურება',
     services: {
       vespers: [
@@ -532,6 +538,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   '2026-12-04': {
     rank: 'great',
     vigil: true,
+    short: 'თორმეტთაგანი დღესასწაული',
     label: 'თორმეტთაგანი დღესასწაული · ღამისთევა · ხსნილი — თევზით',
     services: {
       vespers: [
@@ -633,6 +640,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   // შაბათი, 22 ნოემბერი ძვ. სტ. — დღესასწაულის შემდგომი დღე; ღირსი მიქაელ ულუმბოელი
   '2026-12-05': {
     rank: 'doxology',
+    short: 'დღესასწაულის შემდგომი · დიდებამაღალიანი',
     label: 'დღესასწაულის შემდგომი დღე · „დიდებამაღალიანის“ მსახურება (III რანგი)',
     services: {
       vespers: [
@@ -757,6 +765,7 @@ export const WEEK_TYPIKON: Record<string, WeekDay> = {
   '2026-12-06': {
     rank: 'vigil',
     vigil: true,
+    short: 'ღამისთევა · დიდებამაღალიანი',
     label: 'კვირის ღამისთევა, შეერთებული „დიდებამაღალიანის“ (III რანგი) მსახურებასთან · ხმა II',
     services: {
       vespers: [

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check as CheckIcon, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Music } from 'lucide-react';
+import { weekTypikonOf } from '../../../utils/weekTypikon';
 import { Card, Note, Num, Pill, Press, RoundButton, Rows, Seg, TopBar, cx } from '../../../components/ui2';
 import { useAuth, useNavigation } from '../../../context';
 import { dayMonthGe, weekdayGe } from '../../../data/churchCalendar';
@@ -65,7 +66,9 @@ export const DayScreen: React.FC = () => {
   // away from what is served now: the middle of the day's card leads back
   const away = d.iso !== d.nowIso;
   const dayName = `${weekdayGe(d.iso)}, ${dayMonthGe(d.iso)}`;
-  const line = [d.great?.name, d.tone ? toneName(d.tone) : null, d.ownOrder ? null : rankLabel(d.rank)].filter(Boolean).join(' · ');
+  // a week served by its typikon names the day's rank in its own words
+  const wk = weekTypikonOf(d.iso);
+  const line = [d.great?.name, d.tone ? toneName(d.tone) : null, wk ? wk.short : d.ownOrder ? null : rankLabel(d.rank)].filter(Boolean).join(' · ');
   const when = [d.service.when, d.service.note].filter(Boolean).join(' · ');
   // what the page was set to — sent with „შეცდომა ვნახე“, so the place can be found again
   const placeOf = (n: number, s: Step): ReportPlace => ({
