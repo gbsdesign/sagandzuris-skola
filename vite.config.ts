@@ -20,6 +20,20 @@ const LATER = [
 ];
 const later = (id: string) => LATER.some(r => r.test(id));
 
+// One icon set for the whole app (the user, 2026-12-03): every `from 'lucide-react'` is served by src/icons/phosphorShim.tsx
+// (Phosphor icons and the user's own section icons) — except in the frozen games, which keep theirs until he opens them.
+const SHIM = path.resolve(import.meta.dirname || '.', 'src/icons/phosphorShim.tsx');
+const lucideToPhosphor = () => ({
+  name: 'lucide-to-phosphor',
+  enforce: 'pre' as const,
+  resolveId(source: string, importer?: string) {
+    if (source !== 'lucide-react' || !importer) return null;
+    const from = importer.replace(/\\/g, '/');
+    if (from.includes('/src/pages/games/') || from.includes('/src/print/') || from.endsWith('/src/icons/phosphorShim.tsx')) return null;
+    return SHIM;
+  },
+});
+
 // the build's time in Tbilisi, „2026-11-18 10:30“: the error log (utils/errorLog.ts) notes which version broke
 const BUILD_STAMP = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tbilisi', dateStyle: 'short', timeStyle: 'short' }).format(new Date());
 
@@ -27,6 +41,7 @@ export default defineConfig(() => {
   return {
     define: { __SG_BUILD__: JSON.stringify(BUILD_STAMP) },
     plugins: [
+      lucideToPhosphor(),
       react(),
       tailwindcss(),
       offlinePacks(path.resolve(import.meta.dirname || '.', 'public')),
