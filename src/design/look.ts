@@ -96,8 +96,17 @@ export const darkWanted = () => {
 // spoken the first time the home page is assumed (most openings), so a dark choice does not flash light
 let pageOk = true;
 
+// a page's own „ღამე“ (the reader's day service, 2026-12-03) turns the dark look on while it is open
+let forced = false;
+export const forceDark = (on: boolean) => {
+  if (on === forced) return;
+  forced = on;
+  applyTheme();
+  emit();
+};
+
 /** the dark look is on the screen right now */
-export const darkShown = () => pageOk && darkWanted();
+export const darkShown = () => pageOk && (forced || darkWanted());
 
 let lightThemeColor: string | null = null;
 
