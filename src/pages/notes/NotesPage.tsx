@@ -7,6 +7,7 @@ import {
   FileText, Flame, GraduationCap, Headphones, ListPlus, LoaderCircle, Minus, Moon, Music2, Pause, Piano, Play, Plus, Repeat, RotateCcw,
   CircleDot, Scan, SlidersHorizontal, Sun, SunMoon, TextAlignStart, X, ZoomIn, ZoomOut, Pin, QrCode, Camera,
 } from 'lucide-react';
+import { FacebookLogo, InstagramLogo, MessengerLogo, Waveform, WhatsappLogo } from '../../icons/phosphorShim';
 import './notes.css';
 import { useNotes, shareNotesUrl, NotesOrigin } from '../../context/NotesContext';
 import { useAuth, useChants } from '../../context';
@@ -98,15 +99,11 @@ const barSub = (title: string, service: string | undefined, name: string) => {
   }).join(' · ');
 };
 
-const Fork: React.FC = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M8 2.5v7.5a4 4 0 0 0 8 0V2.5" /><path d="M12 14v7.5" />
-  </svg>
-);
-const IconWa = () => (<svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="#fff" strokeWidth="1.9" strokeLinejoin="round" d="M12 3.3a8.7 8.7 0 0 0-7.5 13.1L3.4 20.6l4.3-1.1A8.7 8.7 0 1 0 12 3.3z" /><path fill="#fff" d="M9.2 7.8c-.18-.4-.37-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.66 2.66 4.1 3.62 2.02.8 2.43.64 2.87.6.44-.04 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28l-1.6-.79c-.22-.08-.38-.12-.54.12-.16.24-.61.78-.75.94-.14.16-.28.18-.52.06-.24-.12-1-.37-1.92-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42l-.79-1.78z" /></svg>);
-const IconFb = () => (<svg viewBox="0 0 24 24" aria-hidden><path fill="#fff" d="M13.5 21v-7.4h2.5l.38-2.9H13.5V8.86c0-.84.24-1.41 1.44-1.41h1.54V4.86c-.27-.04-1.18-.12-2.24-.12-2.21 0-3.73 1.35-3.73 3.83v2.13H7.98v2.9h2.53V21z" /></svg>);
-const IconMs = () => (<svg viewBox="0 0 24 24" aria-hidden><path fill="#fff" d="M12 3C6.93 3 3 6.71 3 11.72c0 2.62 1.08 4.89 2.83 6.45.15.13.24.32.24.52l.05 1.6a.72.72 0 0 0 1.01.64l1.79-.79c.15-.07.32-.08.48-.04.82.23 1.7.35 2.6.35 5.07 0 9-3.71 9-8.73S17.07 3 12 3z" /><path fill="#8b3dff" d="M6.6 14.3l2.64-4.19c.42-.67 1.32-.83 1.95-.36l2.1 1.57c.19.15.46.15.65 0l2.84-2.15c.38-.29.88.17.62.57l-2.64 4.19c-.42.67-1.32.83-1.95.36l-2.1-1.57a.54.54 0 0 0-.65 0L7.22 14.87c-.38.29-.88-.17-.62-.57z" /></svg>);
-const IconIg = () => (<svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" /><circle cx="12" cy="12" r="3.9" /><circle cx="17.3" cy="6.7" r=".6" fill="#fff" /></svg>);
+const Fork: React.FC = () => <Waveform aria-hidden />;
+const IconWa = () => <WhatsappLogo color="#fff" />;
+const IconFb = () => <FacebookLogo color="#fff" />;
+const IconMs = () => <MessengerLogo color="#fff" />;
+const IconIg = () => <InstagramLogo color="#fff" />;
 
 const HymnImg: React.FC<{ o: HymnOrnament; place: 'top' | 'bottom' }> = ({ o, place }) => {
   const [shown, setShown] = useState(false);
