@@ -6,24 +6,24 @@ import { PrayerHour, hourClock, isPrayerId, prayerTitle } from '../../../data/pr
 import { PrayerBody, useHourReminders, usePrayerReader, useReadMark } from '../../PrayerPage';
 import { AutoScrollButton } from '../../../components/views/ReadingTools';
 import { useFavPrayers } from '../../../components/prayers/FavPrayers';
-import { Button, Note, Press, RoundButton, Rows, Row, Sheet, Stepper, TopBar, WrapChips } from '../../../components/ui2';
-import { cx, FOCUS } from '../../../components/ui2/cx';
+import { Button, Note, RoundButton, TopBar, WrapChips } from '../../../components/ui2';
+import { cx } from '../../../components/ui2/cx';
 import { ButtonNote, PinRound } from '../gza/parts';
 import { triggerHaptic } from '../../../utils/haptics';
 import { WordMeanings } from '../sitqva/WordMeanings';
 import { HelpButton } from '../mkitkhe/HelpButton';
+import { SizeSheet, Tool, ToolsRow, toolLook, usePinchZoom } from './ReadTools';
 
 /** x-lotsva — one prayer (or a Bible chapter, a kanon) in the new look: the bar with the title and ★, one row of tools
  *  (ზომა · ღამე · ხუცური · ავტო), then the text alone and one „წავიკითხე“. The logic is the old page's (PrayerPage.tsx:
  *  usePrayerReader, PrayerBody, useReadMark, useHourReminders); the prompter and the kanon's neighbours stay. */
 
-const SIZE_MIN = 50;
-const SIZE_MAX = 200;
-
 export const PrayerScreen: React.FC = () => {
   const { handleGoBack } = useNavigation();
   const r = usePrayerReader();
   const [sizeOpen, setSizeOpen] = useState(false);
+  // two fingers on the text make it bigger or smaller
+  usePinchZoom(r.textEl, r.textSize, r.setTextSize);
   if (!r.id) return null;
   const id = r.id;
   const { prev, next, openPrayer, night } = r;
@@ -46,16 +46,7 @@ export const PrayerScreen: React.FC = () => {
 
       {/* the tools stay at hand down a long text; they stay while the next kanon loads (the prompter goes on to it) */}
       {!r.failed && (
-        <div
-          role="group"
-          aria-label="კითხვის ხელსაწყოები"
-          className={cx(
-            'sticky top-[env(safe-area-inset-top,0px)] z-10 -mx-1 flex flex-wrap gap-1.5 px-1 pt-0.5 pb-1.5',
-            // the ⏬'s own wrapper grows like the other pills; the narrowest phones get two a row
-            '[&>span]:flex [&>span]:flex-auto [&>span>button]:w-full max-[339px]:grid max-[339px]:grid-cols-2',
-            night ? 'bg-ink' : 'bg-page',
-          )}
-        >
+        <ToolsRow night={night}>
           <Tool help="19" night={night} onClick={() => setSizeOpen(true)} icon={<span className="text-meta font-bold">Aa</span>}>
             ზომა
           </Tool>
@@ -79,7 +70,7 @@ export const PrayerScreen: React.FC = () => {
             className={toolLook(night, false)}
             face={<><ChevronsDown aria-hidden="true" strokeWidth={2} className={night ? 'text-blush' : 'text-wine'} />ავტო</>}
           />
-        </div>
+        </ToolsRow>
       )}
 
       {r.hour && <HourCard hour={r.hour} />}
@@ -113,52 +104,11 @@ export const PrayerScreen: React.FC = () => {
         </div>
       )}
 
-      <Sheet open={sizeOpen} title="ასოების ზომა" onClose={() => setSizeOpen(false)}>
-        <Rows>
-          <Row
-            title="ზომა"
-            sub={r.textSize === 100 ? 'ჩვეულებრივი' : undefined}
-            right={(
-              <Stepper
-                label="ასოების ზომა"
-                value={r.textSize}
-                min={SIZE_MIN}
-                max={SIZE_MAX}
-                step={10}
-                onChange={r.setTextSize}
-                format={v => `${v}%`}
-                className="[&_output]:min-w-14"
-              />
-            )}
-          />
-        </Rows>
-        {r.textSize !== 100 && (
-          <Button kind="quiet" size="md" onClick={() => r.setTextSize(100)} className="self-start">ჩვეულებრივი ზომა</Button>
-        )}
-      </Sheet>
+      <SizeSheet open={sizeOpen} size={r.textSize} onSize={r.setTextSize} onClose={() => setSizeOpen(false)} />
     </div>
   );
 };
 
-const toolLook = (night: boolean, on: boolean) => cx(
-  'flex h-tap min-w-0 flex-auto cursor-pointer items-center justify-center gap-1 rounded-full px-2 text-meta font-bold whitespace-nowrap transition',
-  'active:scale-[0.97] [&_svg]:size-4 [&_svg]:shrink-0',
-  on ? 'bg-wine text-white' : night ? 'bg-night-surf text-night-ink' : 'bg-surf text-ink',
-  FOCUS,
-);
-
-/** One pill of the tools' row: an icon and a short word; `on` = pressed in (night, ხუცური). `help`: the ready answers of
- *  „მკითხე“ that speak of it (pages/v2/mkitkhe/light.ts lights it). */
-const Tool: React.FC<{ icon: React.ReactNode; on?: boolean; night: boolean; label?: string; help?: string; onClick: () => void; children: React.ReactNode }> = ({
-  icon, on, night, label, help, onClick, children,
-}) => (
-  <Press onClick={onClick} aria-pressed={on === undefined ? undefined : on} title={label} data-help={help} className={toolLook(night, !!on)}>
-    <span aria-hidden="true" className={cx('flex items-center', on ? 'text-white' : night ? 'text-blush' : 'text-wine')}>{icon}</span>
-    {children}
-  </Press>
-);
-
-/** ★ on the bar: the prayer into „რჩეული“ at the top of ლოცვანი, or off it (FavPrayers' list). */
 const FavRound: React.FC<{ id: string; night: boolean }> = ({ id, night }) => {
   const fav = useFavPrayers();
   const [note, setNote] = useState('');

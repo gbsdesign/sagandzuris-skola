@@ -265,7 +265,6 @@ export const MoreSheet: React.FC<{
       <Rows>
         <ToggleRow title="მღვდლის ტექსტები" sub={d.priestOn ? 'ჩანს მღვდლისა და დიაკვნის სიტყვებიც' : 'ჩანს მხოლოდ მედავითნისა და გუნდისა'}
           on={d.priestOn} onChange={() => { triggerHaptic(8); d.flipPriest(); }} wrap />
-        <ToggleRow title="ხუცური" sub="ტექსტი ძველი ასოებით" on={d.oldOn} onChange={() => { triggerHaptic(8); d.flipOld(); }} />
         <ToggleRow title="საგალობლები" sub={chantsOn ? 'ჩანს მსახურების საგალობლების სია' : 'საგალობლების სია დამალულია'}
           on={chantsOn} onChange={() => { triggerHaptic(8); onChants(!chantsOn); }} wrap />
         {d.canAwake && (

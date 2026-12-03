@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Check as CheckIcon, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Music } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Check as CheckIcon, ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Ellipsis, Moon, Music } from 'lucide-react';
 import { weekTypikonOf } from '../../../utils/weekTypikon';
 import { Card, Note, Num, Pill, Press, RoundButton, Rows, Seg, TopBar, cx } from '../../../components/ui2';
 import { useAuth, useNavigation } from '../../../context';
@@ -15,6 +15,22 @@ import { ReportSheet } from './Report';
 import { Page } from './parts';
 import { DayChants } from './DayChants';
 import { DayPlan, useShowDayChants } from './DayPlan';
+import { SizeSheet, Tool, ToolsRow, toolLook, usePinchZoom } from '../lotsva/ReadTools';
+import { AutoScrollButton } from '../../../components/views/ReadingTools';
+import { forceDark } from '../../../design/look';
+
+// the reading tools as on a prayer (2026-12-03): ზომა (kept on the device, two fingers too) · ღამე (the dark look while the
+// page is open) · ხუცური · ავტო
+const readNum = (k: string, d: number) => { try { const v = Number(localStorage.getItem(k)); return v >= 50 && v <= 200 ? v : d; } catch { return d; } };
+const keep = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
+const useReadLook = () => {
+  const [size, setSizeState] = useState(() => readNum('sg-day-size', 100));
+  const [night, setNightState] = useState(() => { try { return localStorage.getItem('sg-day-night') === '1'; } catch { return false; } });
+  const setSize = (v: number) => { setSizeState(v); keep('sg-day-size', String(v)); };
+  const setNight = (v: boolean) => { setNightState(v); keep('sg-day-night', v ? '1' : '0'); };
+  useEffect(() => { forceDark(night); return () => forceDark(false); }, [night]);
+  return { size, setSize, night, setNight };
+};
 
 // x-medavitne-dghe — „დღის მსახურება“ in the new look: one line for the day (‹ date ›, the tone and the rank), the services as a
 // switch, then the service's steps as one list — a step's text opens with a tap, its number marks „აქ ვარ“, a ♪ opens its
@@ -33,6 +49,12 @@ export const DayScreen: React.FC = () => {
   const [chantsOn, setChantsOn] = useShowDayChants();
   const [askPlan, setAskPlan] = useState(false);
   const [readings, setReadings] = useState(false);
+  const look = useReadLook();
+  const [sizeOpen, setSizeOpen] = useState(false);
+  const [flow, setFlow] = useState<HTMLDivElement | null>(null);
+  const setFlowEl = d.setFlowEl;
+  const flowRef = useCallback((el: HTMLDivElement | null) => { setFlowEl(el); setFlow(el); }, [setFlowEl]);
+  usePinchZoom(flow, look.size, look.setSize);
   const [open, setOpen] = useState<number[]>([]);
   const [report, setReport] = useState<ReportPlace | null>(null);
   const rows = useRef<Record<number, HTMLDivElement | null>>({});
@@ -122,11 +144,21 @@ export const DayScreen: React.FC = () => {
         </div>
       )}
 
+      <ToolsRow night={false}>
+        <Tool night={false} onClick={() => setSizeOpen(true)} icon={<span className="text-meta font-bold">Aa</span>}>ზომა</Tool>
+        <Tool night={false} on={look.night} onClick={() => { triggerHaptic(8); look.setNight(!look.night); }} icon={<Moon />}
+          label={look.night ? 'ღია ფურცელი' : 'ღამის ფურცელი'}>ღამე</Tool>
+        <Tool night={false} on={d.oldOn} onClick={() => { triggerHaptic(8); d.flipOld(); }}
+          icon={<span className="font-serif-ge text-lead leading-none">Ⴞ</span>} label="ძველი ქართული დამწერლობით">ხუცური</Tool>
+        <AutoScrollButton source={() => flow} zoom={look.size / 100} className={toolLook(false, false)}
+          face={<><ChevronsDown aria-hidden="true" strokeWidth={2} className="text-wine" />ავტო</>} />
+      </ToolsRow>
+
       <DayChants iso={d.iso} now={d.iso === d.nowIso} />
       {chantsOn && <DayPlan d={d} ask={askPlan} onAsked={() => setAskPlan(false)} />}
 
       {/* the steps; the old script (ხუცური) turns this box's text */}
-      <div key={String(d.oldOn)} ref={d.setFlowEl}>
+      <div key={String(d.oldOn)} ref={flowRef} style={{ zoom: look.size / 100 }}>
         <Rows aria-label={d.service.title}>
           {d.shown.map(({ s, i }, k) => {
             // a section's heading (a week's typikon): no number, nothing to open
@@ -188,6 +220,7 @@ export const DayScreen: React.FC = () => {
       <MoreSheet open={more} d={d} onClose={() => setMore(false)} onReadings={() => setReadings(true)}
         chantsOn={chantsOn} onChants={setChantsOn}
         onAuto={isSuperAdmin && user ? () => { setChantsOn(true); setAskPlan(true); } : undefined} />
+      <SizeSheet open={sizeOpen} size={look.size} onSize={look.setSize} onClose={() => setSizeOpen(false)} />
       <ReadingsSheet open={readings} d={d} onClose={() => setReadings(false)} />
       <RankSheet open={d.sheet === 'rank'} value={d.rank} guessed={d.guessed} onPick={d.setRank} onClose={() => d.setSheet(null)} />
       <OrderSheet open={d.sheet === 'order'} value={d.order} onPick={d.saveOrder} onClose={() => d.setSheet(null)} />
