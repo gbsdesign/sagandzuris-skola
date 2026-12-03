@@ -75,7 +75,7 @@ export const ServicesScreen: React.FC = () => {
   );
 
   return (
-    <div className="relative z-[1] mx-auto flex w-full max-w-2xl flex-col gap-2.5 pb-4">
+    <div className="sg-on-photo relative z-[1] mx-auto flex w-full max-w-2xl flex-col gap-2.5 pb-4">
       {/* the user's photo behind „გალობა“, exactly as he sent it (2026-12-03) — no filter, no tint */}
       <img src="/fonebi/galoba.jpg" alt="" aria-hidden className="pointer-events-none fixed inset-0 -z-[1] h-full w-full object-cover" />
       <TopBar title="ღვთისმსახურება" onBack={handleGoBack} right={<><ProgramRound /><span data-help="5" className="flex rounded-full"><OfflineButton kind="galoba" /></span></>} />

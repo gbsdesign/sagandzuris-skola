@@ -3,8 +3,9 @@ import { ChevronRight, CircleCheck, ListFilter, SlidersHorizontal, Trash2, WifiO
 import { GearSpark } from '../damkhmare/GearSpark';
 import { useAuth } from '../../../context';
 import {
-  Button, Dot, Helper, Pill, Press, Row, Rows, SectionLabel, Sheet, Small, TopBar, cx, FOCUS_IN,
+  Button, Dot, Helper, Pill, Press, Row, Rows, SectionLabel, Sheet, Small, ToggleRow, TopBar, cx, FOCUS_IN,
 } from '../../../components/ui2';
+import { setFabShown, useFabShown } from '../damkhmare/fabPref';
 import { openAssistant, useAssistantAllowed } from '../damkhmare/open';
 import { CHIPS, type Filter, type UserRecord } from '../../../components/admin/UsersTab';
 import { SearchBox } from '../klasi/teacher/SearchBox';
@@ -104,6 +105,7 @@ export const AdminHome: React.FC = () => {
       {assistant && (
         <Rows>
           <Row lead={<Dot icon={<GearSpark />} />} title="ავტომატური პროგრამა" sub="სთხოვე სიტყვებით — კლასი, წერილები, გეგმა" wrap onClick={() => openAssistant({ page: 'admin' })} />
+          {isSuperAdmin && <FabSwitch />}
         </Rows>
       )}
 
@@ -152,3 +154,9 @@ export const AdminHome: React.FC = () => {
 };
 
 export const ChevIcon: React.FC = () => <ChevronRight aria-hidden="true" className="size-[18px] shrink-0 text-mut" strokeWidth={2} />;
+
+/** the floating cog on every page — hidden until switched on here (the user, 2026-12-03) */
+const FabSwitch: React.FC = () => {
+  const on = useFabShown();
+  return <ToggleRow lead={<Dot icon={<GearSpark />} />} title="მცურავი კბილანა" sub="ყველა გვერდზე, ქვედა კუთხეში" on={on} onChange={setFabShown} wrap />;
+};

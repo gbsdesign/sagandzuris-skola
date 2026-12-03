@@ -30,7 +30,7 @@ const Front: React.FC<{ done: string[] }> = ({ done }) => {
   const at = next ? LESSONS.indexOf(next) : -1;
   const learned = `ნასწავლი ${count} / ${LESSONS.length}`;
   return (
-    <Page className="relative z-[1]">
+    <Page className="sg-on-photo relative z-[1]">
       {/* the user's photo behind „მედავითნე“, exactly as he sent it (2026-12-03) — no filter, no tint */}
       <img src="/fonebi/medavitne.jpg" alt="" aria-hidden className="pointer-events-none fixed inset-0 -z-[1] h-full w-full object-cover" />
       <TopBar title="ღვთისმსახურება" onBack={handleGoBack} right={<><PinRound id="section:medavitneobaTopic" /><OfflineButton kind="wignebi" /></>} />
