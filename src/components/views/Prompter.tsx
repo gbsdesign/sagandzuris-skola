@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, Focus, Loader2, Minus, Moon, Pause, Play, Plus, RotateCcw, Sun, X } from 'lucide-react';
+import { ArrowsInLineHorizontal, CaretLeftSolid, CaretRightSolid } from '../../icons/phosphorShim';
 import { useAuth } from '../../context/AuthContext';
 import { Flash, Ticker, firstWordOf, wordsOf, type FlowHandle, type Word } from './PrompterFlow';
 import { useNewLook } from '../../design/newLook';
@@ -180,19 +181,11 @@ const CSS = `
 .sgp-body hr { border: 0; border-top: 1px solid var(--sgp-muted); opacity: .4; width: 30%; margin: 1em auto; }
 `;
 
-const Arrow: React.FC<{ side: 'left' | 'right'; color: string }> = ({ side, color }) => (
-  <svg viewBox="0 0 10 14" className="w-3 h-4" aria-hidden>
-    <path d={side === 'left' ? 'M0 0 L10 7 L0 14 Z' : 'M10 0 L0 7 L10 14 Z'} fill={color} />
-  </svg>
-);
+const Arrow: React.FC<{ side: 'left' | 'right'; color: string }> = ({ side, color }) =>
+  side === 'left' ? <CaretRightSolid color={color} className="w-3 h-4" /> : <CaretLeftSolid color={color} className="w-3 h-4" />;
 
 // the reading line's own mark for its on/off button: ▸ — ◂
-const LineIcon: React.FC = () => (
-  <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden>
-    <path d="M2 7 L7 12 L2 17 Z M22 7 L17 12 L22 17 Z" fill="currentColor" />
-    <path d="M9 12 H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
+const LineIcon: React.FC = () => <ArrowsInLineHorizontal className="w-5 h-5" />;
 
 export const Prompter: React.FC<{
   html: string;
