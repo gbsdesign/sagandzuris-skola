@@ -46,7 +46,11 @@ const saveRecent = (r: Recent) => { try { localStorage.setItem(RECENT_KEY, JSON.
 const MORE_KEY = 'sg-medavitne-more-books';
 
 /** the books' rows on the reader's front page: the text opened last, the reader's own books, the rest under a fold */
-export const ShelfRows: React.FC<{ open: Open }> = ({ open }) => {
+// `onPhoto` (the reader's front over the user's photo, 2026-12-03, the user: „წინ ლოგოები ჩახსენი … ტექსტები თეთრად … ფოტოს
+// არ შეეხო“): no icons, the rows clear so the photo shows untouched, the words white (index.css .sg-photo-rows)
+export const ShelfRows: React.FC<{ open: Open; onPhoto?: boolean }> = ({ open, onPhoto }) => {
+  const lead = (node: React.ReactNode) => (onPhoto ? undefined : node);
+  const box = onPhoto ? 'sg-photo-rows' : undefined;
   const [more, setMore] = useState(() => { try { return sessionStorage.getItem(MORE_KEY) === '1'; } catch { return false; } });
   const flip = () => {
     const v = !more;
@@ -58,31 +62,31 @@ export const ShelfRows: React.FC<{ open: Open }> = ({ open }) => {
   const rest = useMemo(otherBooks, []);
   const row = (b: BookEntry) => {
     const Icon = SHELF_ICONS[b.id] ?? (WIGNEBI_SHELVES.some(s => s.id === b.id) ? BookOpen : ScrollText);
-    return <Row key={b.id} lead={<Dot icon={<Icon />} />} title={b.title} sub={b.sub} wrap onClick={() => open(b.to)} />;
+    return <Row key={b.id} lead={lead(<Dot icon={<Icon />} />)} title={b.title} sub={b.sub} wrap onClick={() => open(b.to)} />;
   };
   const recentBook = recent ? kickerOf(recent.c === EXTRA.id ? EXTRA : WIGNEBI_COLLECTIONS[recent.c], Number(recent.p.split(':')[0])) : '';
   return (
     <>
       {recent && (
-        <Rows>
-          <Row lead={<Dot icon={<History />} color="gold" />} title={recent.t} wrap
+        <Rows className={box}>
+          <Row lead={lead(<Dot icon={<History />} color="gold" />)} title={recent.t} wrap
             sub={['ბოლოს გახსნილი', recentBook !== recent.t ? recentBook : '', recent.s].filter(Boolean).join(' · ')}
             onClick={() => open(`w:c:${recent.c}:${recent.p}`)} />
         </Rows>
       )}
-      <Rows aria-label="წიგნები მედავითნისთვის">
+      <Rows aria-label="წიგნები მედავითნისთვის" className={box}>
         {mine.map(row)}
-        <Row lead={<Dot icon={<Library />} color="soft" />} title="სხვა წიგნები" wrap aria-expanded={more}
+        <Row lead={lead(<Dot icon={<Library />} color="soft" />)} title="სხვა წიგნები" wrap aria-expanded={more}
           sub={`${rest.slice(0, 3).map(b => b.title).join(', ')}${rest.length > 3 ? ` და კიდევ ${rest.length - 3}` : ''}`}
           right={<ChevronDown aria-hidden="true" className={cx('size-[18px] shrink-0 text-mut transition-transform', more && 'rotate-180')} strokeWidth={2} />}
           onClick={flip} />
         {more && rest.map(row)}
       </Rows>
-      <Rows>
-        <Row lead={<Dot icon={<Library />} color="gold" />} title={EXTRA.title} wrap
+      <Rows className={box}>
+        <Row lead={lead(<Dot icon={<Library />} color="gold" />)} title={EXTRA.title} wrap
           sub={`წმინდანთა განგებები, დიდი მარხვა, კურთხევები · ${EXTRA_BOOKS.length} წიგნი`} onClick={() => open(`w:c:${EXTRA.id}`)} />
       </Rows>
-      <Note>ტექსტები: „საღვთისმსახურო წიგნები“, ღვთისმშობლის მიძინების სახელობის მამათა მონასტერი.</Note>
+      <Note className={onPhoto ? 'sg-photo-text' : undefined}>ტექსტები: „საღვთისმსახურო წიგნები“, ღვთისმშობლის მიძინების სახელობის მამათა მონასტერი.</Note>
     </>
   );
 };
