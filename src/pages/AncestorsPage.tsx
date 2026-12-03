@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { StarFourSolid } from '../icons/phosphorShim';
 import { AutoScrollButton, SizePill } from '../components/views/ReadingTools';
 import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Music, Play, Search, X } from 'lucide-react';
 import { ANCESTORS, type Ancestor, type BioBlock } from '../data/ancestorsBios';
@@ -46,9 +47,7 @@ const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 const Ornament: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div className={`flex items-center justify-center gap-2 text-[#b08a4a] ${className}`} aria-hidden="true">
     <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#cdb184]" />
-    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
-      <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" />
-    </svg>
+    <StarFourSolid className="w-4 h-4" />
     <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#cdb184]" />
   </div>
 );
