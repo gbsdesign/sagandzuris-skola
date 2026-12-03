@@ -312,6 +312,8 @@ export interface Step {
   read?: Read[];
   /** the priest's / deacon's words here (კონდაკი) — with „მღვდლის ტექსტები“ on */
   pt?: TextSrc[];
+  /** a section's heading (a week's typikon: „IX ჟამი“, „მწუხრის ჟამი“…) — not a step: no number, nothing to open */
+  head?: boolean;
 }
 export type ServiceId = 'vespers' | 'compline' | 'matins' | 'hours' | 'liturgy';
 /** when a service is served against its church day: 'prev' — the day before in daytime (a Lent evening's vespers joined to
@@ -319,7 +321,7 @@ export type ServiceId = 'vespers' | 'compline' | 'matins' | 'hours' | 'liturgy';
  *  morning, 'late' — the day's afternoon (Great Friday's and Pascha's own vespers), 'with' — inside the day's liturgy (its
  *  tab only points there) */
 export type ServiceSlot = 'prev' | 'eve' | 'night' | 'day' | 'late' | 'with';
-export interface Service { id: ServiceId; slot: ServiceSlot; title: string; when: string; steps: Step[]; note?: string }
+export interface Service { id: ServiceId; slot: ServiceSlot; title: string; when: string; steps: Step[]; note?: string; /** the tab's own name (a week's typikon: „საღამოს მსახურება“) */ tab?: string }
 
 export interface DayInput {
   iso: string;

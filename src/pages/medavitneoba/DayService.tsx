@@ -684,7 +684,7 @@ export const useDayService = () => {
   const [notesOf, setNotesOf] = useState<Step | null>(null);
 
   const services = useMemo(() => buildServices(inp), [inp]);
-  const tabs = SERVICE_TABS.filter(t => services.some(s => s.id === t.id));
+  const tabs = SERVICE_TABS.filter(t => services.some(s => s.id === t.id)).map(t => ({ ...t, label: services.find(s => s.id === t.id)?.tab ?? t.label }));
   const nowId = iso === start.iso ? serviceNow(services, start.part, start.hour, id => ats[`${iso}|${id}`] !== undefined) : null;
   const service = services.find(s => s.id === (picked ?? nowId)) ?? services[0];
   const tab = service.id;
@@ -849,7 +849,7 @@ export const DayService: React.FC = () => {
       </section>
 
       {/* the services */}
-      <Tabs cols={tabs.length as 4 | 5} stack items={tabs} value={service.id} onChange={setTab} />
+      <Tabs cols={tabs.length as 3 | 4 | 5} stack items={tabs} value={service.id} onChange={setTab} />
 
       <section className={`${CARD} p-4 sm:p-5`}>
         <div className="flex items-baseline justify-between gap-3">
@@ -870,12 +870,19 @@ export const DayService: React.FC = () => {
         </div>
         <p className="mt-2 text-[13px] leading-snug text-[#8a7a6a] text-pretty">{priestOn ? 'ჩანს მღვდლისა და დიაკვნის სიტყვებიც.' : 'ჩანს მხოლოდ ის, რაც მედავითნეს და გუნდს ეხება.'} ნომერს დააჭირე — მოინიშნება, სად ხარ.</p>
         <ol key={`${oldOn}`} ref={setFlowEl} className="mt-3.5 font-sans">
-          {shown.map(({ s, i }, n) => {
+          {shown.map(({ s, i }, k) => {
+            if (s.head) return (
+              <li key={`${tab}-${i}`} className="pt-2 pb-3 first:pt-0">
+                <p className="text-[17px] font-black text-[#7a2028]">{s.title}</p>
+                {s.note && <p className="mt-0.5 text-[13px] leading-snug text-[#8a7a6a]">{s.note}</p>}
+              </li>
+            );
+            const n = shown.slice(0, k).filter(x => !x.s.head).length;
             const here = at === i;
             const past = at > i;
             return (
               <li key={`${tab}-${i}`} className="relative pl-12 pb-4 last:pb-0">
-                {n < shown.length - 1 && <span className={`absolute left-[19px] top-11 bottom-0 w-0.5 ${past || here ? 'bg-[#7a2028]/40' : 'bg-[#efe5d4]'}`} aria-hidden />}
+                {k < shown.length - 1 && <span className={`absolute left-[19px] top-11 bottom-0 w-0.5 ${past || here ? 'bg-[#7a2028]/40' : 'bg-[#efe5d4]'}`} aria-hidden />}
                 <button type="button" onClick={() => mark(i)} aria-pressed={here} aria-label={`${n + 1} — აქ ვარ`}
                   className={`absolute left-0 top-0 w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black cursor-pointer transition active:scale-[0.94] ${
                     here ? 'bg-[#7a2028] text-[#fbf6ec] shadow-[0_0_0_5px_rgba(122,32,40,0.14)]'
