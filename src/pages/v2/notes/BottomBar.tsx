@@ -2,14 +2,11 @@
 // მეტი. On screen stay only the notes and play, voices and „სწავლა“ — tone, size, my list and the rest are in „მეტი“.
 import React from 'react';
 import { ChevronUp, Church, Ellipsis, GraduationCap, LoaderCircle, Pause, Play } from 'lucide-react';
+import { Waveform } from '../../../icons/phosphorShim';
 import { cx, FOCUS, Press } from '../../../components/ui2';
 
 /** the tuning fork of „საწყისი ბგერა“ */
-export const Fork: React.FC = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M8 2.5v7.5a4 4 0 0 0 8 0V2.5" /><path d="M12 14v7.5" />
-  </svg>
-);
+export const Fork: React.FC = () => <Waveform aria-hidden />;
 
 /** the starting notes' little dots: one a voice, lit while its note sounds */
 export const StartDots: React.FC<{ lit: boolean[]; count: number; dark?: boolean; className?: string }> = ({ lit, count, dark, className }) => (
