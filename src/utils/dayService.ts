@@ -8,6 +8,7 @@ import { PASSION_GOSPELS, TRIODION, andrewPart, complineEve, lentSundayEvening, 
 import { OWN_SERVICES } from '../data/ownServices';
 import { jamniMark } from './fasting';
 import { EXTRA_BOOKS } from '../data/extraBooks';
+import { applyWeekTypikon, weekTypikonOf } from './weekTypikon';
 
 // „დღის მსახურება“ (pages/medavitneoba/DayService.tsx, the user, 2026-11-09: „მიმდინარე დღის ღილაკი მედავითნეობის თავში
 // … მწუხრი, ცისკარი, წირვა … ხმები, მსახურების რანგები, ტაძრის სახელობა“; plan doc „დღის მსახურების გეგმა“). One church
@@ -162,6 +163,9 @@ export const redSaint = (name: string) => name.split('.').map(p => p.trim()).fil
  *  Typikon's ch. 33: wine and oil for a saint with the great doxology), a red saint of the calendar. A red name alone is the
  *  weakest sign: the calendar prints Georgian saints so, whatever their service — the reader can set the rank by hand. */
 export const guessRank = (iso: string, day: CalendarDay | null, patron: Patron | null): Rank => {
+  // a week served by its typikon (data/weekTypikon.ts) takes the rank it names
+  const wk = weekTypikonOf(iso);
+  if (wk) return wk.rank;
   if (greatFeastOf(iso)) return 'great';
   if (patron && patronDay(patron, iso) === iso) return 'vigil';
   if (VIGIL_FIXED.has(iso.slice(5))) return 'vigil';
@@ -613,7 +617,9 @@ export const seasonOf = (iso: string) => {
   };
 };
 
-export const buildServices = (inp: DayInput): Service[] => {
+/** the four services — a week whose typikon is in data/weekTypikon.ts is served as it sets them */
+export const buildServices = (inp: DayInput): Service[] => applyWeekTypikon(inp.iso, buildByRules(inp));
+export const buildByRules = (inp: DayInput): Service[] => {
   const { iso, day, tone } = inp;
   const order = inp.order ?? DEFAULT_ORDER;
   const dow = dowOf(iso);

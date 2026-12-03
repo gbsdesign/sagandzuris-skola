@@ -895,7 +895,7 @@ export const DayService: React.FC = () => {
                     ) : null}
                   </div>
                   {s.note && <p className="mt-1.5 text-[14px] font-semibold leading-snug text-[#7a2028] text-pretty">{s.note}</p>}
-                  {s.hint && <p className="mt-1 text-[13px] leading-snug text-[#8a7a6a] text-pretty">{s.hint}</p>}
+                  {s.hint && <p className="mt-1 text-[13px] leading-snug text-[#8a7a6a] text-pretty whitespace-pre-line">{s.hint}</p>}
                   {s.read && <ReadFlow read={s.read} inp={inp} past={past} />}
                   {priestOn && s.pt && <PriestText list={s.pt} />}
                   <StepExtras step={s} inp={inp} onTone={() => setToneOpen(tone)} />

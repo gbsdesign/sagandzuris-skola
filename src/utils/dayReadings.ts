@@ -132,7 +132,7 @@ export const parseRanges = (ref: string): VerseRange[] => {
 export const readingsOf = (day: CalendarDay): Reading[] => parseReadings(mainText(day));
 /** the readings the calendar's notes name for a service kept only „თუ უპირატესი ინებებს“ */
 export const optionalReadingsOf = (day: CalendarDay): Reading[] => parseReadings(notesText(day));
-const parseReadings = (text: string): Reading[] => {
+export const parseReadings = (text: string): Reading[] => {
   const out: Reading[] = [];
   /** the service the line before belongs to, while that line is an open list (it ends with a bare reference, no „(დას. N)“) */
   let carried = '';

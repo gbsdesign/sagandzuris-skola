@@ -380,7 +380,7 @@ The user: „გამოუცდელმა დამწყებმა მ�
 evening in his temple = vespers alone (matins in the morning), „სხვა მედავითნემ თავად განსაზღვროს“.
 
 - **Rules checked against the weekly „ტიბიკონი“ of the Facebook group „მედავითნეთათვის“** (№682, 27.10–02.11 old style; the user
-  drops the PDFs into the chat — they are only for checking, never copy their text into the app). What it fixed: the hours take
+  drops the PDFs into the chat — they are only for checking, never copy their text into the app; **exception since 2026-12-03**: the user asked for №685 to be served as written — `data/weekTypikon.ts`, see below). What it fixed: the hours take
   the saint's troparion and kontakion (Sunday: the resurrection's, „დიდება“ the saint's, only the resurrection's kontakion; the
   ninth hour — the day before's); the liturgy's troparia and kontakia by the temple's kind (`hymnsOf`: a plain weekday ends
   „დიდება — წმიდათა თანა განუსვენე, აწდა — სასოო და შესავედრებელო“; a saint with the great doxology leaves the weekday's out;
@@ -536,3 +536,11 @@ evening in his temple = vespers alone (matins in the morning), „სხვა �
   „ლადოს პროგრამა“ (superadmins, the Worker's `/lado` via `askLado` in `damkhmare/ask.ts`) sends the day's calendar text, tone, rank,
   the steps and the offered chants (the service's lists, `OFFER`) and keeps the ids it returns as that day's order (+ its note).
   Rules `utils/dayPlanRules.ts` + `tests/dayPlan.test.ts`. No rules change (a member writes their own record).
+
+- **A week served by its typikon (2026-12-03**, the user: „მოკლეს დღის მსახურება გამართე იდეალურად … ჩემი ჩაგდებული დოკუმენტის მიხედვით“, answer
+  „ეს კვირა ფაილით“): `data/weekTypikon.ts` = №685 (17–23 Nov old style = 30 Nov – 6 Dec 2026), each day's rank and each service's steps as the
+  PDF sets them; `utils/weekTypikon.ts` `applyWeekTypikon` lays them over the rules' services (`buildServices` = it over `buildByRules`):
+  a step with `k` borrows the app step's texts (kanons, fixed texts, sedalens; not its troparia or readings), „=…“ keeps an app step,
+  `rd` = readings in the calendar's form (`parseReadings`), `h` = grey detail lines (shown with `whitespace-pre-line`); the priest's
+  steps stay after the step they followed; `guessRank` takes the week's rank. Test `tests/weekTypikon.test.ts`. Other days still
+  follow the rules — the gaps the PDF showed (two saints' service, Wednesday's rank, the second saint's readings) are not fixed there.

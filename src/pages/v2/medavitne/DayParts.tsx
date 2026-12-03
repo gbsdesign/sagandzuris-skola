@@ -298,7 +298,7 @@ export const StepBody: React.FC<{ s: Step; inp: DayInput; priestOn: boolean; onT
 }) => (
   <div className="sg-in flex flex-col gap-2.5 px-4 pt-0.5 pb-4">
     {s.note && <p className="text-body leading-snug font-semibold text-wine">{s.note}</p>}
-    {s.hint && <p className="text-meta leading-snug text-mut">{s.hint}</p>}
+    {s.hint && <p className="text-meta leading-relaxed text-mut whitespace-pre-line">{s.hint}</p>}
     {s.read && <ReadFlow read={s.read} inp={inp} />}
     {priestOn && s.pt && <PriestText list={s.pt} />}
     <Extras step={s} inp={inp} onTone={onTone} />
