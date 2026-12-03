@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, GripVertical, Music } from 'lucide-react';
 import { Check, Note, Num, Press, Rows, SectionLabel, Two, cx } from '../../../components/ui2';
 import { useAuth } from '../../../context';
@@ -41,8 +41,17 @@ const OFFER: Record<string, ServiceName[]> = {
 
 const SHOWN = 8;
 
-export const DayPlan: React.FC<{ d: DayServiceState }> = ({ d }) => {
-  const { user, isSuperAdmin } = useAuth();
+// 2026-12-03 (the user: „საგალობლები და ლადოს პროგრამა მეტში გადაიტანე … ლადოს მაგივრად ავტო პროგრამა“): the list shows only
+// while „მეტი“'s switch is on (`useShowDayChants`), and its „ავტო პროგრამა“ row asks for the plan here (`ask` → `onAsked`).
+const SHOW_KEY = 'sg-day-chants';
+export const useShowDayChants = () => {
+  const [on, setOn] = useState(() => { try { return localStorage.getItem(SHOW_KEY) === '1'; } catch { return false; } });
+  const set = (v: boolean) => { setOn(v); try { localStorage.setItem(SHOW_KEY, v ? '1' : '0'); } catch { /* private mode */ } };
+  return [on, set] as const;
+};
+
+export const DayPlan: React.FC<{ d: DayServiceState; ask?: boolean; onAsked?: () => void }> = ({ d, ask, onAsked }) => {
+  const { user } = useAuth();
   const { openNotes } = useNotes();
   const store = useDayPlanStore(user?.uid);
   const [local, setLocal] = useState<Record<string, string[]>>({});
@@ -115,7 +124,7 @@ export const DayPlan: React.FC<{ d: DayServiceState }> = ({ d }) => {
     handle.addEventListener('pointercancel', up);
   };
 
-  // „ლადოს პროგრამა“: the day's calendar, the service's steps and the chants on offer → the chants to sing, in order
+  // „ავტო პროგრამა“ (was „ლადოს პროგრამა“): the day's calendar, the service's steps and the chants on offer → the chants to sing, in order
   const askPlan = async () => {
     if (!user || busy) return;
     triggerHaptic(10);
@@ -142,7 +151,7 @@ export const DayPlan: React.FC<{ d: DayServiceState }> = ({ d }) => {
       const plan = parsePlan(await askLado(prompt), new Set(offer.keys()));
       if (!plan) throw Object.assign(new AiTeacherError('failed'), { why: 'პასუხში საგალობლები ვერ ვიპოვე' });
       keep(plan.ids);
-      setMsg({ text: plan.note || 'ლადომ დაალაგა.' });
+      setMsg({ text: plan.note || 'ავტო პროგრამამ დაალაგა.' });
     } catch (e) {
       const problem = e instanceof AiTeacherError ? e.kind : 'failed';
       setMsg({ text: ASSISTANT_PROBLEM_TEXT[problem] ?? ASSISTANT_PROBLEM_TEXT.failed, why: whyOf(e) || undefined });
@@ -151,21 +160,21 @@ export const DayPlan: React.FC<{ d: DayServiceState }> = ({ d }) => {
     }
   };
 
-  if (!auto.length && !ids.length) return null;
+  // „მეტი“ → „ავტო პროგრამა“
+  useEffect(() => {
+    if (!ask) return;
+    onAsked?.();
+    void askPlan();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ask]);
+
+  if (!auto.length && !ids.length) return msg ? <Note>{msg.text}</Note> : null;
   const custom = !!saved;
 
   return (
     <div className="flex flex-col gap-1.5">
-      <SectionLabel
-        label={`საგალობლები · ${ids.length}`}
-        right={isSuperAdmin && user ? (
-          <Press onClick={askPlan} disabled={busy} aria-busy={busy}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-wine px-3.5 text-meta font-bold text-white transition active:scale-[0.97] disabled:opacity-60">
-            <GearSpark className={cx('size-4', busy && 'animate-spin')} />
-            {busy ? 'ლადო ალაგებს…' : 'ლადოს პროგრამა'}
-          </Press>
-        ) : undefined}
-      />
+      <SectionLabel label={`საგალობლები · ${ids.length}`}
+        right={busy ? <span className="inline-flex items-center gap-1.5 text-meta font-bold text-wine"><GearSpark className="size-4 animate-spin" />ალაგებს…</span> : undefined} />
       {msg && (
         <Note>
           {msg.text}

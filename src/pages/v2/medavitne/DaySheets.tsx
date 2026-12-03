@@ -6,6 +6,7 @@ import { getChantMedia } from '../../../data/chantMediaRegistry';
 import { chantRecordings } from '../../../data/chantRecordings';
 import { useRecordingBindings } from '../../../data/runtimeRecordings';
 import { Versions } from '../galoba/Versions';
+import { GearSpark } from '../damkhmare/GearSpark';
 import { dayMonthGe, oldDayMonthGe, openChurchCalendar } from '../../../data/churchCalendar';
 import { triggerHaptic } from '../../../utils/haptics';
 import { readingsOf, toneName, type Reading } from '../../../utils/dayReadings';
@@ -238,7 +239,10 @@ export const ReadingsSheet: React.FC<{ open: boolean; d: DayServiceState; onClos
 };
 
 /** „მეტი“ (⋯): the week's tone, the rank, my temple and its order as four tiles, the two switches, and the day's details */
-export const MoreSheet: React.FC<{ open: boolean; d: DayServiceState; onClose: () => void; onReadings: () => void }> = ({ open, d, onClose, onReadings }) => {
+export const MoreSheet: React.FC<{
+  open: boolean; d: DayServiceState; onClose: () => void; onReadings: () => void;
+  chantsOn: boolean; onChants: (on: boolean) => void; onAuto?: () => void;
+}> = ({ open, d, onClose, onReadings, chantsOn, onChants, onAuto }) => {
   const go = (fn: () => void) => { triggerHaptic(8); onClose(); fn(); };
   const tile = (icon: React.ReactNode, label: string, value: string, onClick?: () => void) => (
     <Row lead={<Dot icon={icon} />} title={value} sub={label} onClick={onClick} />
@@ -262,11 +266,19 @@ export const MoreSheet: React.FC<{ open: boolean; d: DayServiceState; onClose: (
         <ToggleRow title="მღვდლის ტექსტები" sub={d.priestOn ? 'ჩანს მღვდლისა და დიაკვნის სიტყვებიც' : 'ჩანს მხოლოდ მედავითნისა და გუნდისა'}
           on={d.priestOn} onChange={() => { triggerHaptic(8); d.flipPriest(); }} wrap />
         <ToggleRow title="ხუცური" sub="ტექსტი ძველი ასოებით" on={d.oldOn} onChange={() => { triggerHaptic(8); d.flipOld(); }} />
+        <ToggleRow title="საგალობლები" sub={chantsOn ? 'ჩანს მსახურების საგალობლების სია' : 'საგალობლების სია დამალულია'}
+          on={chantsOn} onChange={() => { triggerHaptic(8); onChants(!chantsOn); }} wrap />
         {d.canAwake && (
           <ToggleRow title="ეკრანი არ ჩაქრეს" sub="სანამ ეს გვერდი ღიაა — ბოლო შეხებიდან 30 წუთი" on={d.awakeOn}
             onChange={() => { triggerHaptic(8); d.flipAwake(); }} wrap />
         )}
       </Rows>
+      {onAuto && (
+        <Rows>
+          <Row lead={<Dot icon={<GearSpark />} />} title="ავტო პროგრამა" sub="დღის საგალობლებს კალენდრისა და ტიპიკონის მიხედვით დაალაგებს" wrap
+            onClick={() => go(onAuto)} />
+        </Rows>
+      )}
 
       <SectionLabel label={`${dayMonthGe(d.iso)} · ძვ. სტ. ${oldDayMonthGe(d.iso)}`} />
       {d.title && <Note className="-mt-1">{d.title}</Note>}

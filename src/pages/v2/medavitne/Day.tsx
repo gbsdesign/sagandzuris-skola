@@ -14,7 +14,7 @@ import { MoreSheet, NotesSheet, OrderSheet, PatronSheet, RankSheet, ReadingsShee
 import { ReportSheet } from './Report';
 import { Page } from './parts';
 import { DayChants } from './DayChants';
-import { DayPlan } from './DayPlan';
+import { DayPlan, useShowDayChants } from './DayPlan';
 
 // x-medavitne-dghe — „დღის მსახურება“ in the new look: one line for the day (‹ date ›, the tone and the rank), the services as a
 // switch, then the service's steps as one list — a step's text opens with a tap, its number marks „აქ ვარ“, a ♪ opens its
@@ -27,9 +27,11 @@ const calm = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pref
 
 export const DayScreen: React.FC = () => {
   const d = useDayService();
-  const { user } = useAuth();
+  const { user, isSuperAdmin } = useAuth();
   const { handleGoBack } = useNavigation();
   const [more, setMore] = useState(false);
+  const [chantsOn, setChantsOn] = useShowDayChants();
+  const [askPlan, setAskPlan] = useState(false);
   const [readings, setReadings] = useState(false);
   const [open, setOpen] = useState<number[]>([]);
   const [report, setReport] = useState<ReportPlace | null>(null);
@@ -121,7 +123,7 @@ export const DayScreen: React.FC = () => {
       )}
 
       <DayChants iso={d.iso} now={d.iso === d.nowIso} />
-      <DayPlan d={d} />
+      {chantsOn && <DayPlan d={d} ask={askPlan} onAsked={() => setAskPlan(false)} />}
 
       {/* the steps; the old script (ხუცური) turns this box's text */}
       <div key={String(d.oldOn)} ref={d.setFlowEl}>
@@ -183,7 +185,9 @@ export const DayScreen: React.FC = () => {
       </div>
       <Note>ნაწილის ბოლოს „შემდეგი“ გადაგიყვანს და ადგილს თვითონ მონიშნავს — ნომერზე შეხებითაც ინიშნება. ზოგადი წესია ტიპიკონის მიხედვით; ტაძრებში ცოტათი განსხვავდება.</Note>
 
-      <MoreSheet open={more} d={d} onClose={() => setMore(false)} onReadings={() => setReadings(true)} />
+      <MoreSheet open={more} d={d} onClose={() => setMore(false)} onReadings={() => setReadings(true)}
+        chantsOn={chantsOn} onChants={setChantsOn}
+        onAuto={isSuperAdmin && user ? () => { setChantsOn(true); setAskPlan(true); } : undefined} />
       <ReadingsSheet open={readings} d={d} onClose={() => setReadings(false)} />
       <RankSheet open={d.sheet === 'rank'} value={d.rank} guessed={d.guessed} onPick={d.setRank} onClose={() => d.setSheet(null)} />
       <OrderSheet open={d.sheet === 'order'} value={d.order} onPick={d.saveOrder} onClose={() => d.setSheet(null)} />
