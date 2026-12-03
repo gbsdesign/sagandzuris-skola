@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Church, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Church, Quote, type LucideIcon } from 'lucide-react';
 import { ChalkboardTeacher } from '../../../icons/phosphorShim';
 import { Press, cx, FOCUS, FOCUS_IN } from '../../../components/ui2';
 
@@ -38,12 +38,7 @@ export interface HomeV2ViewProps {
 }
 
 /** the boards' quote mark (lucide's `Quote` is a heavier, filled shape) */
-const QuoteMark: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-    <path d="M10 7H6a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3v1a3 3 0 0 1-3 3" />
-    <path d="M19 7h-4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3v1a3 3 0 0 1-3 3" />
-  </svg>
-);
+const QuoteMark: React.FC<{ className?: string }> = ({ className }) => <Quote aria-hidden className={className} />;
 
 /** each colour's look: the square's light-to-deep fall, a tile's whisper of it, and the big faint icon in a tile's corner */
 const LOOK: Record<string, { fall: string; wash: string; ghost: string }> = {
