@@ -533,7 +533,8 @@ evening in his temple = vespers alone (matins in the morning), „სხვა �
   in the steps' order (`autoChants`, only chants with book notes), a ⋮⋮ handle drags one (kept per day·service in
   `students.dayPlan {"<iso>~<service>": ids}`, guests for the visit; „ტიპიკონით დალაგება“ drops it); a tap unfolds the versions with a
   tick each — `students.chantPicks {chantId: vids}`, for every day; ticked first, then the week's tone; ♪ opens the notes.
-  „ლადოს პროგრამა“ (superadmins, the Worker's `/lado` via `askLado` in `damkhmare/ask.ts`) sends the day's calendar text, tone, rank,
+  **Since 2026-12-03 the list shows only while „მეტი“'s switch „საგალობლები“ is on (`sg-day-chants`, off by default), and the
+  plan's button is „მეტი“'s row „ავტო პროგრამა“ (it turns the list on).** „ავტო პროგრამა“ (was „ლადოს პროგრამა“; superadmins, the Worker's `/lado` via `askLado` in `damkhmare/ask.ts`) sends the day's calendar text, tone, rank,
   the steps and the offered chants (the service's lists, `OFFER`) and keeps the ids it returns as that day's order (+ its note).
   Rules `utils/dayPlanRules.ts` + `tests/dayPlan.test.ts`. No rules change (a member writes their own record).
 
