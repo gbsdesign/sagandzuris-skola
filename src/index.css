@@ -603,3 +603,11 @@ html.sg-new .sg-lib-auto > span > button[aria-haspopup] svg { width: 20px; heigh
   background: none !important;
   box-shadow: none !important;
 }
+
+/* The parchment behind the home page's words: the plain middle of the „სახიობა“ album cover, cut as it is — no tint, no
+   redraw (2026-12-04, the user: „შუა გული ფონი ამოჭერი … წარწერების უკან ფონად … ნატურალურად“). The tiles with light words
+   (the kanon, მხარდაჭერა) stay bare, or their words would vanish. */
+.sg-paper-card,
+.sg-bare-shelf ul > li > button:not(.absolute):not([class*="text-[#fbf6ec]"]):not([class*="text-[#fffaf3]"]) {
+  background: url('/home/qagaldi.jpg') center / cover no-repeat !important;
+}
