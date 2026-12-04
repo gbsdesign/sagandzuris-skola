@@ -596,3 +596,10 @@ html.sg-new .sg-lib-auto > span > button[aria-haspopup] svg { width: 20px; heigh
 }
 .sg-photo-rows svg { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.8)); }
 .sg-photo-rows button:active { background-color: rgb(255 255 255 / 0.12); }
+
+/* The home page's own buttons (kanon, ჩვევები, მხარდაჭერა…) lie straight on the mountain photo, no tile behind them
+   (2026-12-04, the user: „ყველა წარწერას უკან ფონები მოიხსენი“); words, icons and the ✓ stay as they are. */
+.sg-bare-shelf ul > li > button:not(.absolute), .sg-bare-shelf ul > li > a, .sg-bare-shelf ul > li > div > button:not(.absolute) {
+  background: none !important;
+  box-shadow: none !important;
+}
