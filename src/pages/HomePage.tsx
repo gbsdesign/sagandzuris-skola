@@ -50,7 +50,7 @@ export const HomePage: React.FC<HomePageProps> = ({ logoUrl }) => {
     <div className="relative isolate overflow-hidden px-5 py-8 sm:px-10 sm:py-12 text-center flex flex-col items-center text-[#2a2017]">
       {/* the user's flag photo behind the whole home page, exactly as he sent it (2026-12-03) — no filter, no tint */}
       <img
-        src="/home/795582799_1396253556022097_3754741415568010682_n.jpg"
+        src="/home/kavkasioni.jpg"
         alt=""
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 w-full h-full object-cover"
