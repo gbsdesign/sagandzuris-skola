@@ -456,11 +456,38 @@ export const LettersPage: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
         });
       }
     }
+    // a class unfolded by its ▾ shows every member, those not written to yet at its end (2026-12-05, the user: „ჩათის წევრები 17
+    // წერია მარა აქ არ აჩვენებს ყველას“) — for the class's teachers and admins
+    const foldCls = chip !== 'all' ? known.find(c => c.id === chip) : undefined;
+    if (foldCls && !foldCls.jubilee && (isAdmin || foldCls.teacherIds.includes(uid))) {
+      const shown = new Set(threads.filter(threadInChip).flatMap(t => [...t.members, t.teacherUid, t.studentUid]).filter(Boolean));
+      const teaches = foldCls.teacherIds.includes(uid);
+      for (const m of foldCls.members) {
+        if (m.uid === uid || shown.has(m.uid) || removed.has(m.uid) || foldCls.teacherIds.includes(m.uid)) continue;
+        const p = fresh({ uid: m.uid, name: m.name, photoURL: m.photoURL || '' });
+        const name = p.name || 'უსახელო';
+        if (!matches(name)) continue;
+        items.push({
+          key: `c:${m.uid}`, name, at: 0, lastMs: 0, empty: true, pinned: false, hidden: false, unread: false, teacher: false,
+          node: (
+            <ChatRow
+              key={`c:${m.uid}`}
+              face={<Avatar name={name} photo={p.photoURL} size={48} />}
+              name={name}
+              last="ჯერ არ მიგიწერია"
+              busy={opening === m.uid}
+              onClick={() => { void start(m.uid, () => (teaches ? openThread(me(foldCls.id), p, foldCls.id) : openAdminThread(p))); }}
+            />
+          ),
+        });
+      }
+    }
+    // unread chats right under the classes' chats (2026-12-05, the user: „მაღლა ის ექცედეს ვისაც მოწერილი აქვს და არ მინახია“)
     // the classes' chats first, always, whoever wrote last (2026-11-22, the user: „თითოეული კლასის ჩათი … სიის თავში“, again: „სულ
     // თავში იყოს ყოველთვის მიუხედავად იმისა ვინ მომწერა“) — they stand in their own pale card; then pinned (the newest pin on top),
     // then a student's teachers, then the chats with messages, the newest message first („ვინც მომწერა, ზემოთ“), then the empty ones
     const pinRank = (i: Item) => (i.pinned ? prefs.pins.indexOf(i.key) : PIN_MAX);
-    items.sort((a, b) => Number(!!b.cls) - Number(!!a.cls) || pinRank(a) - pinRank(b) || Number(b.teacher) - Number(a.teacher) || Number(a.empty) - Number(b.empty) || b.at - a.at);
+    items.sort((a, b) => Number(!!b.cls) - Number(!!a.cls) || Number(b.unread) - Number(a.unread) || pinRank(a) - pinRank(b) || Number(b.teacher) - Number(a.teacher) || Number(a.empty) - Number(b.empty) || b.at - a.at);
   }
   const shownItems = items.filter(i => !i.hidden || needle);
   const hiddenItems = needle ? [] : items.filter(i => i.hidden);
