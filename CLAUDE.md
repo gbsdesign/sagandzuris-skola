@@ -1596,7 +1596,7 @@ Pending small tasks the user mentioned: remove the old Drive `ნოტები
   (`FORWARDABLE`, `forwardMessage` copies the parts). The pinned line shows a link's site as a pill that opens it (`linkOf`, `LinkPill`);
   ▾ unfolds every pin right under the line (no Sheet; „უკან“ folds it), each with its sender · time, link pill and unpin.
 - **The home page's background is the user's drawing (2026-12-10**, the user: „ფოტოს პიქსელებში არ ჩაერიო … ორიგინალი იყოს
-  … უბრალოდ მოარგე კოხტა“; his second drawing the same night: „აი ეს გამოიყენე მთავარ გვერდის ფონად“): `public/home/sagandzuri-fon-2.jpg`,
-  byte for byte as he sent it (a book's two pages: hills, standing stones, a cross on the right). Only CSS fits it (`HomeV2View`, old
-  `HomePage`): cover, a box 112 % wide and tall from −7 % / −6 %, so the book's cover, the table and the page edges stay off-screen;
-  `object-[94%_50%]` puts the cross and the steps on a phone. His first drawing (`sagandzuri-fon.jpg`) and the mountain photo went.
+  … უბრალოდ მოარგე კოხტა“; his third drawing the same night: „საგანძურის მთავარ გვერდზე ეს ცადე“): `public/home/sagandzuri-fon-3.jpg`,
+  byte for byte as he sent it (upright: a medallion in the sky over hills, standing stones and a cross; clean edges). Only CSS
+  fits it (`HomeV2View`, old `HomePage`): cover, `object-[50%_33%]`, so a phone shows it whole in height and a computer the
+  medallion and the hills' line. His book-pages drawing (`sagandzuri-fon-2.jpg`), his first drawing and the mountain photo went.

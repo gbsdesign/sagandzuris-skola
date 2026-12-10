@@ -50,10 +50,10 @@ export const HomePage: React.FC<HomePageProps> = ({ logoUrl }) => {
     <div className="relative isolate overflow-hidden px-5 py-8 sm:px-10 sm:py-12 text-center flex flex-col items-center text-[#2a2017]">
       {/* the user's drawing behind the whole home page, the file exactly as he sent it (2026-12-10) — no filter, no tint */}
       <img
-        src="/home/sagandzuri-fon-2.jpg"
+        src="/home/sagandzuri-fon-3.jpg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute top-[-6%] left-[-7%] -z-10 h-[112%] w-[112%] max-w-none object-cover object-[94%_50%]"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-[50%_33%]"
       />
       {/* School logo straight on the parchment (multiply drops its white background), vine ornament under it */}
       <PlateScatter />
