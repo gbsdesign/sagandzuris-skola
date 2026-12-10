@@ -85,15 +85,15 @@ const rise = (i: number): React.CSSProperties => ({ animationDelay: `${i * 45}ms
 export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, more, children }) => (
   // -mt-0.5: the app frame gives the home 4px under its bar, the boards 2px
   <div className="relative z-[1] mx-auto -mt-0.5 flex w-full max-w-lg flex-col gap-3">
-    {/* the user's drawing (a book's two pages: hills, standing stones, the cross on the right), the file exactly as he sent it
-        (2026-12-10, his second drawing; before it his first one, the mountain photo, the flag) — never re-encoded, filtered or
-        tinted, only fitted by CSS: a box 112 % of the screen from −7 % / −6 %, so the book's cover, the table and the page edges
-        stay off-screen; on a phone the right half shows (object 94 %): the cross, the stones and the steps */}
+    {/* the user's third drawing (the medallion in the sky over hills, standing stones and a cross, upright), the file exactly
+        as he sent it (2026-12-10; before it his book-pages drawing, his first drawing, the mountain photo, the flag) — never
+        re-encoded, filtered or tinted, only fitted by CSS: it fills the screen; a phone shows it whole in height, a computer the
+        medallion and the hills' line (object 50 % 33 %) */}
     <img
-      src="/home/sagandzuri-fon-2.jpg"
+      src="/home/sagandzuri-fon-3.jpg"
       alt=""
       aria-hidden
-      className="pointer-events-none fixed top-[-6%] left-[-7%] -z-[1] h-[112%] w-[112%] max-w-none object-cover object-[94%_50%]"
+      className="pointer-events-none fixed inset-0 -z-[1] h-full w-full object-cover object-[50%_33%]"
     />
     <Cross />
 
