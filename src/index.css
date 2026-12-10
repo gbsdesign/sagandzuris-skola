@@ -611,3 +611,11 @@ html.sg-new .sg-lib-auto > span > button[aria-haspopup] svg { width: 20px; heigh
 .sg-bare-shelf ul > li > button:not(.absolute):not([class*="text-[#fbf6ec]"]):not([class*="text-[#fffaf3]"]) {
   background: url('/home/qagaldi.jpg') center / cover no-repeat !important;
 }
+
+/* the light words lying straight on the home drawing (2026-12-10, the drawing is pale where the mountain photo was dark):
+   „სწავლა“, „სხვა განყოფილებები“ (sg-photo-text) and the bare light tiles (მხარდაჭერა…) get the same soft dark shadow as the
+   words over the other photos — the drawing itself stays untouched */
+.sg-bare-shelf :is([class*="text-[#fbf6ec]"], [class*="text-[#fffaf3]"]) {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.85), 0 0 12px rgb(0 0 0 / 0.55);
+}
+.sg-bare-shelf :is([class*="text-[#fbf6ec]"], [class*="text-[#fffaf3]"]) svg { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.8)); }

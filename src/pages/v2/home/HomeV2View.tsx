@@ -114,7 +114,7 @@ export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, mo
         style={rise(1)}
         className={cx(
           'sg-up group relative isolate flex min-h-[76px] w-full cursor-pointer items-center gap-3.5 overflow-hidden rounded-card',
-          'px-4 py-3.5 text-left text-white select-none transition active:scale-[0.98]', FOCUS,
+          'sg-photo-text px-4 py-3.5 text-left text-white select-none transition active:scale-[0.98]', FOCUS,
         )}
       >
         <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center [&_svg]:size-[22px]">
@@ -161,7 +161,7 @@ export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, mo
     {/* the other sections: an app grid in one white card, four in a row */}
     {more.length > 0 && (
       <section aria-label="სხვა განყოფილებები" className="sg-up flex flex-col gap-2 pt-1" style={rise(5)}>
-        <h2 className="m-0 px-2 text-meta font-semibold text-mut">სხვა განყოფილებები</h2>
+        <h2 className="sg-photo-text m-0 px-2 text-meta font-semibold text-mut">სხვა განყოფილებები</h2>
         <div className="sg-paper-card grid grid-cols-4 gap-y-1 overflow-hidden rounded-card p-1.5">
           {more.map(t => (
             <Press key={t.id} onClick={t.onOpen} className={cx(
