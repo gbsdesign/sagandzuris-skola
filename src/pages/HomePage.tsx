@@ -48,12 +48,12 @@ export const HomePage: React.FC<HomePageProps> = ({ logoUrl }) => {
   const access = useAccess();
   return (
     <div className="relative isolate overflow-hidden px-5 py-8 sm:px-10 sm:py-12 text-center flex flex-col items-center text-[#2a2017]">
-      {/* the user's flag photo behind the whole home page, exactly as he sent it (2026-12-03) — no filter, no tint */}
+      {/* the user's drawing behind the whole home page, the file exactly as he sent it (2026-12-10) — no filter, no tint */}
       <img
-        src="/home/kavkasioni.jpg"
+        src="/home/sagandzuri-fon.jpg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 w-full h-full object-cover"
+        className="pointer-events-none absolute top-0 left-[-7%] -z-10 h-[104%] w-[107%] max-w-none object-cover object-[52%_50%]"
       />
       {/* School logo straight on the parchment (multiply drops its white background), vine ornament under it */}
       <PlateScatter />

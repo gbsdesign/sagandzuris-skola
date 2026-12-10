@@ -85,12 +85,16 @@ const rise = (i: number): React.CSSProperties => ({ animationDelay: `${i * 45}ms
 export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, more, children }) => (
   // -mt-0.5: the app frame gives the home 4px under its bar, the boards 2px
   <div className="relative z-[1] mx-auto -mt-0.5 flex w-full max-w-lg flex-col gap-3">
-    {/* the user's mountain photo behind the whole home page, exactly as he sent it (2026-12-04; was the flag) — no filter, no tint */}
+    {/* the user's drawing (hills, standing stones, the cross) behind the whole home page, the file exactly as he sent it
+        (2026-12-10; was the mountain photo, before it the flag) — no crop, no filter, no tint; CSS only fits it: it fills the
+        screen, centred on the cross; its box is a little larger than the screen (left 7 %, bottom 4 % off-screen), so the
+        photo's dark left edge and table strip at the foot never show — a phone shows the cross and the stones, a computer
+        nearly the whole drawing */}
     <img
-      src="/home/kavkasioni.jpg"
+      src="/home/sagandzuri-fon.jpg"
       alt=""
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-[1] h-full w-full object-cover"
+      className="pointer-events-none fixed top-0 left-[-7%] -z-[1] h-[104%] w-[107%] max-w-none object-cover object-[52%_50%]"
     />
     <Cross />
 

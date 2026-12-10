@@ -1591,3 +1591,8 @@ Pending small tasks the user mentioned: remove the old Drive `ნოტები
   bubble shows the quote on top, a tap goes to it (`goToMessage`, lit gold). „გადაგზავნა“ = any text, voice, photo or file
   (`FORWARDABLE`, `forwardMessage` copies the parts). The pinned line shows a link's site as a pill that opens it (`linkOf`, `LinkPill`);
   ▾ unfolds every pin right under the line (no Sheet; „უკან“ folds it), each with its sender · time, link pill and unpin.
+- **The home page's background is the user's drawing (2026-12-10**, the user: „ფოტოს პიქსელებში არ ჩაერიო … ორიგინალი იყოს
+  … უბრალოდ მოარგე კოხტა“): `public/home/sagandzuri-fon.jpg`, byte for byte as he sent it (hills, standing stones, a cross) — never
+  recompress, crop or tint the file. Only CSS fits it (`HomeV2View`, old `HomePage`): cover, centred on the cross, the box 107 % wide
+  from −7 % and 104 % tall, so the photo's dark left edge and the table strip at its foot stay off-screen. The mountain photo
+  (`kavkasioni.jpg`) went with it.
