@@ -13,7 +13,10 @@ import { LockedV2 } from '../../pages/v2/gatsnoba/LockedV2';
 // A member who signed in but waits for a superadmin (utils/memberAccess) gets „მიმდინარეობს დამატება“ instead.
 const EVENT = 'sg-ask-sign-in';
 
-export const askSignIn = (what: string) => window.dispatchEvent(new CustomEvent(EVENT, { detail: what || 'ეს განყოფილება' }));
+/** `note`: a line or two saying what the place holds and what happens after signing in (2026-12-10: a guest's tap on
+ *  „სწავლა“ met the sign-in with no word why). */
+export const askSignIn = (what: string, note?: string) =>
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { what: what || 'ეს განყოფილება', note: note || '' } }));
 export const openSignIn = () => window.dispatchEvent(new CustomEvent(EVENT, { detail: '' }));
 
 /** `logoUrl`: the school's logo on the new look's sign-in screen. */
@@ -21,9 +24,15 @@ export const SignInPrompt: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
   const { user } = useAuth();
   // null = closed; '' = plain sign-in; otherwise the locked section's name
   const [what, setWhat] = useState<string | null>(null);
+  const [note, setNote] = useState('');
   const [step, setStep] = useState<SignInStep>('choose');
   useEffect(() => {
-    const on = (e: Event) => { setStep('choose'); setWhat((e as CustomEvent<string>).detail ?? ''); };
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<string | { what: string; note: string }>).detail;
+      setStep('choose');
+      setWhat(typeof d === 'string' ? d : d?.what ?? '');
+      setNote(typeof d === 'string' ? '' : d?.note ?? '');
+    };
     window.addEventListener(EVENT, on);
     return () => window.removeEventListener(EVENT, on);
   }, []);
@@ -42,7 +51,7 @@ export const SignInPrompt: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
     );
   }
   // the new look: a calm screen of its own (board x-shesvla)
-  if (nl) return <SignInScreenV2 what={what} logoUrl={logoUrl} onClose={() => setWhat(null)} />;
+  if (nl) return <SignInScreenV2 what={what} note={note} logoUrl={logoUrl} onClose={() => setWhat(null)} />;
   const locked = what !== '';
   return (
     <Sheet open onClose={() => setWhat(null)} title={locked ? 'საჭიროა რეგისტრაცია' : 'შესვლა'}>
@@ -52,7 +61,7 @@ export const SignInPrompt: React.FC<{ logoUrl?: string }> = ({ logoUrl }) => {
             {locked ? <Lock className="w-8 h-8" /> : <LogIn className="w-8 h-8" />}
           </div>
           {locked && <p className="mt-4 font-serif-ge text-lg font-bold text-[#4a3426]">„{what}“ — მხოლოდ წევრებისთვის</p>}
-          <p className={`${locked ? 'mt-1' : 'mt-3'} text-[15px] text-[#75685a] leading-relaxed`}>Google-ით ან ელფოსტით, პაროლის გარეშე.</p>
+          <p className={`${locked ? 'mt-1' : 'mt-3'} text-[15px] text-[#75685a] leading-relaxed`}>{note || 'Google-ით ან ელფოსტით, პაროლის გარეშე.'}</p>
         </div>}
         <SignInChoices onStep={setStep} />
       </div>

@@ -11,6 +11,7 @@ import { useSayingSlot } from './useSayingSlot';
 import { useNavPlaces } from '../../../components/shell/BottomNav';
 import { useAuth } from '../../../context';
 import { useNotes } from '../../../context/NotesContext';
+import { askSignIn } from '../../../components/access/SignInPrompt';
 
 // The home page in the new look (redesign stage 4, boards x-mtavari + x-ultra-gaagrdzele): the app draws the home bar above
 // it (with 👤 and 🔍 since 2026-11-21 — phones have no bottom menu any more). Since 2026-11-22 the vine and its grapes are gone
@@ -18,6 +19,9 @@ import { useNotes } from '../../../context/NotesContext';
 // then გალობა · სიმღერა · ლოცვანი as three tiles, then the other sections as small buttons — each obeys the admin's switches.
 
 const LearnOpen = React.lazy(() => import('./LearnOpen'));
+
+// a guest's tap on „სწავლა“ (2026-12-10): what is behind it and what happens after signing in, before the sign-in buttons
+const LEARN_NOTE = 'აქ არის შენი კლასი, მასწავლებელთან მიწერა და დავალებები. შედი Google-ით ან ელფოსტით, პაროლი არ გჭირდება. შესვლის შემდეგ სკოლა დაგამატებს.';
 
 export const HomeV2: React.FC = () => {
   const slot = useSayingSlot();
@@ -40,7 +44,7 @@ export const HomeV2: React.FC = () => {
     <>
       <HomeV2View
         saying={saying}
-        lesson={lettersItem ? { unread: places.unread, onOpen: () => places.go(lettersItem), onProgram: isTeacher ? openProgram : undefined } : undefined}
+        lesson={lettersItem ? { unread: places.unread, onOpen: () => (user ? places.go(lettersItem) : askSignIn('სწავლა', LEARN_NOTE)), onProgram: isTeacher ? openProgram : undefined } : undefined}
         main={tiles.filter(t => t.main)}
         more={tiles.filter(t => !t.main)}
       >

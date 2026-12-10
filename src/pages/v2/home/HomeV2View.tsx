@@ -44,10 +44,16 @@ export interface HomeV2ViewProps {
 const SOFT: Record<string, string> = { 'მედავითნეობა': 'მედავით­ნეობა', 'ბიბლიოთეკა': 'ბიბლიო­თეკა', 'ვიდეოთეკა': 'ვიდეო­თეკა' };
 const soft = (word: string) => SOFT[word] ?? word;
 
-/** a section's mark: a rounded square falling from light to deep, a soft gloss over its top half */
+/** each section's colour for its icon on the parchment (2026-12-10: the icons were white there and could hardly be seen) */
+const INK: Record<string, string> = {
+  'bg-wine': 'text-wine', 'bg-leaf': 'text-leaf-ink', 'bg-gold': 'text-gold-ink',
+  'bg-sea': 'text-sea', 'bg-plum': 'text-plum', 'bg-clay': 'text-clay',
+};
+
+/** a section's mark: its icon in the section's colour, straight on the parchment */
 const Glyph: React.FC<{ tile: HomeTile; size: 'lg' | 'md' | 'sm' }> = ({ tile, size }) => (
   <span aria-hidden="true" className={cx(
-    'relative flex shrink-0 items-center justify-center text-white',
+    'relative flex shrink-0 items-center justify-center', tile.soon ? 'text-mut' : INK[tile.tone] ?? 'text-wine',
     size === 'lg' ? 'size-13 [&_svg]:size-[26px]' : size === 'md' ? 'size-11 [&_svg]:size-[22px]' : 'size-11 [&_svg]:size-5',
   )}>
     <tile.Icon strokeWidth={2} className="relative" />

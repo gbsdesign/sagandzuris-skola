@@ -18,7 +18,7 @@ const STEP = 'sgSignIn';
 /** Signed in while the screen is open: its history step goes too (SignInPrompt calls it), so „back“ later lands on a page. */
 export const dropSignInStep = () => { if (window.history.state?.[STEP]) window.history.back(); };
 
-export const SignInScreenV2: React.FC<{ what: string; logoUrl?: string; onClose: () => void }> = ({ what, logoUrl, onClose }) => {
+export const SignInScreenV2: React.FC<{ what: string; note?: string; logoUrl?: string; onClose: () => void }> = ({ what, note, logoUrl, onClose }) => {
   const { signInWithGoogle, signInWithApple, signingIn } = useAuth();
   const [mail, setMail] = useState(false);
   const closeRef = useRef(onClose);
@@ -48,7 +48,7 @@ export const SignInScreenV2: React.FC<{ what: string; logoUrl?: string; onClose:
         )}
         <h1 className="text-hero font-bold tracking-tight">საგანძურის სკოლა</h1>
         {what && <p className="text-body leading-normal font-semibold wrap-break-word">„{what}“ წევრებისთვისაა.</p>}
-        <p className="mb-3.5 text-body leading-normal text-mut">შედი და შენი გალობა, ჩვევები და კლასი თან გექნება.</p>
+        <p className="mb-3.5 text-body leading-normal text-mut">{note || 'შედი და შენი გალობა, ჩვევები და კლასი თან გექნება.'}</p>
 
         <div className="flex w-full flex-col gap-2.5">
           <Button full icon={<LogIn />} onClick={() => void signInWithGoogle()} disabled={signingIn}>

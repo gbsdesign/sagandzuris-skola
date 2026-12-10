@@ -72,9 +72,10 @@ export const EXTRA_SWITCHES: { id: ExtraId; label: string; hint: string }[] = [
 ];
 export const isExtra = (id: string): id is ExtraId => EXTRA_SWITCHES.some(x => x.id === id);
 
-/** Without the admin's settings: everything built is open; the psalter group and მედავითნეობა are "მალე". */
+/** Without the admin's settings: everything built is open (the psalter group and მედავითნეობა too since 2026-12-10 — the
+ *  home showed „მალე“ on them for a moment before the school's settings arrived). */
 export const DEFAULT_SECTION_STATE: Record<SwitchId, SectionState> = {
-  galoba: 'open', simghera: 'open', mtkmeli: 'open', sakravebi: 'open', medavitneoba: 'soon', medavitneobaTopic: 'soon',
+  galoba: 'open', simghera: 'open', mtkmeli: 'open', sakravebi: 'open', medavitneoba: 'open', medavitneobaTopic: 'open',
   chvevebi: 'open', tamashebi: 'open', tsinaprebi: 'open', gza: 'open', biblioteka: 'open', videoebi: 'open', eklesiebi: 'open',
   samosi: 'open', learn: 'open', manera: 'open', work: 'open', prayers: 'open', classes: 'open', messages: 'open',
   search: 'open', calendar: 'open', recordings: 'open', abituri: 'open', birthdays: 'open',

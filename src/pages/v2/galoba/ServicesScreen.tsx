@@ -14,6 +14,7 @@ import { useMyClasses } from '../../../hooks/useClasses';
 import { ChantItem } from '../../../data';
 import { triggerHaptic } from '../../../utils/haptics';
 import { prepareSearch } from '../../../utils/searchUtils';
+import { arrange, useChantListEdits } from '../../../utils/chantListEdits';
 
 /** The „current service“ button of the bar (same logic as the old ProgramButton). */
 const ProgramRound: React.FC = () => {
@@ -36,6 +37,9 @@ export const ServicesScreen: React.FC = () => {
   const myClasses = useMyClasses(user?.uid);
   const ownSearch = !can('search');
   const { handleGoBack } = useNavigation();
+  // the count is the list's own: the admin's deleted and archived chants are not in it (the list said 68, showed 67)
+  const edits = useChantListEdits();
+  const shown = (service: NonNullable<ServiceType>) => arrange(SERVICE_CHANTS[service], edits[service]).main.length;
 
   // class mode keeps the search in everything to the program's chants
   const modeClass = isTeacher ? undefined : myClasses.find(c => c.classMode && c.program.some(p => p.id));
@@ -67,7 +71,7 @@ export const ServicesScreen: React.FC = () => {
       onClick={() => { triggerHaptic(15); setSelectedService(s.service as ServiceType); }}
       right={
         <>
-          <span className="shrink-0 text-lead font-bold text-wine tabular-nums">{SERVICE_CHANTS[s.service!].length}</span>
+          <span className="shrink-0 text-lead font-bold text-wine tabular-nums">{shown(s.service!)}</span>
           <ChevronRight aria-hidden="true" className="size-[18px] shrink-0 text-mut" strokeWidth={2} />
         </>
       }
