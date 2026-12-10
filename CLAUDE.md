@@ -28,6 +28,10 @@
   font; Georgian letters only — digits and Latin come from the next font. Made from LitMtavrPS of his Drive folder „ფონტები
   (Claude-ისთვის — არ წაშალო)“: an old-keyboard font moved onto the Georgian letters, shapes untouched. Never name another font for
   app text; ხუცური still swaps it. The frozen games' print kits keep their own fonts until the user opens the games again.
+- **The user's photos: never touch their pixels (the user's rule, 2026-12-10: „როცა ფოტოს გამოგიგზავნი … არ ჩაერიო შენ პიქსელებში
+  არ დააფორმატო მხოლოდ მოჭერი ან ზომები შეცვალე და მოარგე … თუ საჭიროა“).** A photo or drawing he sends goes in byte for byte: no
+  re-encoding, no format change, no filter or tint — unless he gives permission. Only cropping or resizing to fit is allowed, and
+  only when needed (CSS fitting first).
 - **The games are frozen (the user's rule, 2026-11-20: „თამაშებს არ შეეხო … თამაშებს არ ვავითარებთ სანამ არ გეტყვი მე“).** Don't
   develop, restyle or fix anything in the games — the hub, any game's page, rooms, print kits, their data — until the user says
   so himself. A flaw seen there is only written down for him. (A change elsewhere that would break a game must still keep it working.)
@@ -1592,7 +1596,7 @@ Pending small tasks the user mentioned: remove the old Drive `ნოტები
   (`FORWARDABLE`, `forwardMessage` copies the parts). The pinned line shows a link's site as a pill that opens it (`linkOf`, `LinkPill`);
   ▾ unfolds every pin right under the line (no Sheet; „უკან“ folds it), each with its sender · time, link pill and unpin.
 - **The home page's background is the user's drawing (2026-12-10**, the user: „ფოტოს პიქსელებში არ ჩაერიო … ორიგინალი იყოს
-  … უბრალოდ მოარგე კოხტა“): `public/home/sagandzuri-fon.jpg`, byte for byte as he sent it (hills, standing stones, a cross) — never
-  recompress, crop or tint the file. Only CSS fits it (`HomeV2View`, old `HomePage`): cover, centred on the cross, the box 107 % wide
-  from −7 % and 104 % tall, so the photo's dark left edge and the table strip at its foot stay off-screen. The mountain photo
-  (`kavkasioni.jpg`) went with it.
+  … უბრალოდ მოარგე კოხტა“; his second drawing the same night: „აი ეს გამოიყენე მთავარ გვერდის ფონად“): `public/home/sagandzuri-fon-2.jpg`,
+  byte for byte as he sent it (a book's two pages: hills, standing stones, a cross on the right). Only CSS fits it (`HomeV2View`, old
+  `HomePage`): cover, a box 112 % wide and tall from −7 % / −6 %, so the book's cover, the table and the page edges stay off-screen;
+  `object-[94%_50%]` puts the cross and the steps on a phone. His first drawing (`sagandzuri-fon.jpg`) and the mountain photo went.
