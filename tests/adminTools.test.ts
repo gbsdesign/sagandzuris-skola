@@ -58,7 +58,7 @@ test('possible duplicate accounts: same phone (any form) or same full name', () 
 });
 
 test('a „მალე“ section opens by itself on its day (Georgian date), nothing else changes', () => {
-  const state = { ...DEFAULT_SECTION_STATE, tamashebi: 'hidden' as const };
+  const state = { ...DEFAULT_SECTION_STATE, tamashebi: 'hidden' as const, medavitneoba: 'soon' as const, medavitneobaTopic: 'soon' as const };
   const on = stateOnDay(state, { medavitneobaTopic: '2026-11-01', medavitneoba: '2026-11-05', tamashebi: '2026-10-01', galoba: 'x' }, '2026-11-01');
   assert.equal(on.medavitneobaTopic, 'open');   // its day
   assert.equal(on.medavitneoba, 'soon');        // not yet
