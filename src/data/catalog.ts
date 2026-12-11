@@ -4,14 +4,10 @@ import {
   bibleChapterId, weekPrayerId,
 } from './prayers';
 import { FOLK_SONGS, getFolkRegion } from './songsData';
-import { ANCESTORS } from './ancestorsBios';
-import { FEAST_GROUPS } from './library/feasts';
-import { loadLivesIndex } from './saintLives';
-import { MONTHS_GE } from '../utils/dateNames';
 import { ADMIN_TABS, LIBRARY_SHORT, SERVICES, labelled, serviceName, shortcutLabel } from '../utils/shortcuts';
 
 // Everything a button can be made of, as a tree to unfold: the prayer book, the chants by service, the library's
-// books down to their chapters, the habits, songs by region, the great chanters and the app's own pages. The
+// calendar, the habits, songs by region, the great chanters and the app's own pages. The
 // search panel shows it when picking (a habit's buttons, the home page's buttons). A node with an `id` can be
 // picked — the id is a home-button id (utils/shortcuts), which also opens it. Groups have one too: it opens
 // their place (a region on the songs map, a part of the prayer book unfolded, a month's day).
@@ -117,58 +113,10 @@ const chants = (): CatalogNode[] =>
       };
     }), { id: `service:${service}`, sub: `${list.filter(c => c.variants?.length).length} საგალობელი` }));
 
-// the saints' lives by (church) month and day, as the book lists them
-const lives = async (): Promise<CatalogNode[]> => {
-  const all = await loadLivesIndex();
-  return Array.from({ length: 12 }, (_, i) => i + 1).flatMap(m => {
-    const inMonth = all.filter(l => l.m === m && !l.x);
-    if (!inMonth.length) return [];
-    const days = [...new Set(inMonth.map(l => l.d || 0))].sort((a, b) => a - b);
-    const month = MONTHS_GE[m - 1];
-    return [{
-      ...btn(`lv:m${m}`, labelled(`library:lives:m${m}`, month, 'წმიდანთა ცხოვრება'), month, `${inMonth.length} ცხოვრება`),
-      icon: 'library:lives',
-      children: days.map(d => branch(`lv:m${m}:${d}`, d ? `${d} ${month}` : month,
-        inMonth.filter(l => (l.d || 0) === d).map(l => btn(`lv:${l.id}`, labelled(`life:${l.id}`, l.t, d ? `${d} ${month}` : month), l.t, '')),
-        { id: labelled(`library:lives:m${m}:${d}`, d ? `${d} ${month}` : month, LIBRARY_SHORT.lives), icon: 'library:lives' })),
-    }];
-  });
-};
-
-const bookChapters = (key: string, tab: string, title: string, load: () => Promise<{ chapters: { n: number; title: string }[] }>) => async () => {
-  const book = await load();
-  return book.chapters.map(c => {
-    const name = c.title ? `${c.n}. ${c.title}` : `თავი ${c.n}`;
-    return btn(`${key}:${c.n}`, labelled(`library:${tab}:${c.n}`, name, title), name, '');
-  });
-};
-
+// the library keeps only the calendar and the prayer book (the books went on 2026-12-11)
 const library = (who: CatalogWho): CatalogNode[] => [
   btn('lib:cal', 'special:calendar', 'საეკლესიო კალენდარი'),
-  {
-    ...btn('lib:book', 'library:book', undefined, 'ძველი აღთქმა'),
-    load: bookChapters('lib:book', 'book', LIBRARY_SHORT.book, () => import('./library/dzveliAgtqma.json').then(m => m.default as unknown as { chapters: { n: number; title: string }[] })),
-  },
-  { ...btn('lib:lives', 'library:lives', undefined, 'თვეებისა და დღეების მიხედვით'), load: lives },
-  {
-    ...btn('lib:feasts', 'library:feasts', undefined, ''),
-    children: FEAST_GROUPS.map((g, gi) => branch(`lib:feasts:${gi}`, g.title,
-      g.feasts.map((f, fi) => btn(`lib:feasts:${gi}:${fi}`, labelled(`feast:${gi}:${fi}`, f.name, g.title), f.name, f.rule)),
-      { id: labelled(`library:feasts:${gi}`, g.title, LIBRARY_SHORT.feasts), sub: `${g.feasts.length}`, icon: 'library:feasts' })),
-  },
   { ...btn('lib:prayers', 'library:prayers', undefined, ''), children: prayerBook('lib:pr', who) },
-  {
-    ...btn('lib:sas', 'library:sasuliero', undefined, 'წმიდა მამები'),
-    ...btn('lib:patriarq', 'library:patriarq', undefined, 'საპატრიარქოს ბიბლიოთეკის წიგნები'),
-    load: async () => {
-      const { BOOKS } = await import('../pages/library/SpiritualBooksTab');
-      return BOOKS.map(b => ({
-        ...btn(`lib:sas:${b.id}`, labelled(`library:sasuliero:${b.id}`, b.title, b.author), b.title, b.author),
-        icon: 'library:sasuliero',
-        load: bookChapters(`lib:sas:${b.id}`, `sasuliero:${b.id}`, b.title, b.load),
-      }));
-    },
-  },
 ];
 
 const songs = (who: CatalogWho): CatalogNode[] => {
@@ -193,14 +141,11 @@ export const buildCatalog = (who: CatalogWho): CatalogNode[] => prune([
     btn('gal:abit', 'page:abituri'),
     ...chants(),
   ], { id: 'section:galoba', sub: 'ღვთისმსახურებების მიხედვით' }),
-  branch('library', 'ბიბლიოთეკა', library(who), { id: 'section:biblioteka', sub: 'წიგნები თავებამდე' }),
+  branch('library', 'ბიბლიოთეკა', library(who), { id: 'section:biblioteka', sub: 'ლოცვანი, კალენდარი' }),
   branch('habits', 'ჩვევები', [
     ...who.habits.map(h => btn(`hb:${h.id}`, h.own ? labelled(`habit:${h.id}`, h.label, 'ჩვევა') : `habit:${h.id}`, h.label, h.own ? 'ჩემი ჩვევა' : undefined)),
   ], { id: 'section:chvevebi' }),
   branch('songs', 'სიმღერა', songs(who), { id: 'section:simghera', sub: 'კუთხეების მიხედვით' }),
-  branch('ancestors', 'გაიცანი წინაპრები', [
-    ...ANCESTORS.map(a => btn(`an:${a.id}`, labelled(`ancestor:${a.id}`, a.name, a.years), a.name, a.years)),
-  ], { id: 'section:tsinaprebi' }),
   branch('study', 'სწავლა', [
     ...(who.hasClass ? [btn('st:class', 'special:class')] : []),
     ...(who.signedIn ? [btn('st:msg', 'page:messages'), btn('st:bday', 'special:birthdays')] : []),

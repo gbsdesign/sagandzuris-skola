@@ -18,9 +18,6 @@ export const saintSub = (d?: string): string | undefined => {
 /** a commemoration's name as the calendar writes it, without its closing stop */
 export const saintName = (s: CalSaint) => s.n.trim().replace(/[.;,]+$/, '');
 
-/** the life a whole line opens: its own, or the one link of a line holding one */
-export const saintLife = (s: CalSaint): string | undefined => s.l ?? s.ls?.[0]?.[2];
-
 /** „2 თეს. 1:1–10“ */
 export const readingShort = (r: Reading) => `${r.abbr} ${r.ref.replace(/\s*:\s*/g, ':').replace(/\s*-\s*/g, '–')}`;
 

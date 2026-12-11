@@ -1,12 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { useNavigation } from '../context';
-import { BookTab } from './library/BookTab';
-import { BookNav } from './library/BookHead';
-import { FeastsTab } from './library/FeastsTab';
-import { LivesTab } from './library/LivesTab';
 import { PrayersTab } from './library/PrayersTab';
-import { SpiritualBooksTab } from './library/SpiritualBooksTab';
-import { PatriarchLibrary } from './library/PatriarchLibrary';
 import { SynthDownload } from './library/SynthDownload';
 import { SHELF_IDS, Shelf, ShelfId } from './library/Shelf';
 import { useOpenRequest } from '../utils/searchOpen';
@@ -16,10 +10,8 @@ import { SongPage } from '../components/maps/SongPage';
 
 const VideoList = lazy(() => import('./VideosPage'));
 
-// "ბიბლიოთეკა": a shelf of books — Svimon Mchedlidze's Sacred History, the lives of the saints and the
-// church feasts (from orthodoxy.ge) — and the chant recordings. A book ("lives") and a part of it
-// ("lives:m9", "book:12") are steps of their own, so "back" (the top bar's or the phone's) goes from
-// a chapter to the contents and from the contents to the shelf.
+// "ბიბლიოთეკა": the prayer book, „ვიდეოთეკა“ and the chant recordings (every other book and PDF was removed on
+// 2026-12-11 at the user's wish). A shelf and a part of it ("prayers:<id>", "paisi:<YouTube id>") are steps of their own.
 
 const isShelfId = (id: string | null | undefined): id is ShelfId => SHELF_IDS.includes(id as ShelfId);
 
@@ -29,11 +21,7 @@ export const LibraryPage: React.FC = () => {
   useOpenRequest('biblioteka', id => { if (isShelfId(id.split(':')[0])) openMapItem(id); });
   const [shelf, ...rest] = (mapItem ?? '').split(':');
   const open = isShelfId(shelf) ? shelf : null;
-  const nav: BookNav = {
-    part: rest.length ? rest.join(':') : null,
-    go: (part, replace) => openMapItem(part ? `${open}:${part}` : open!, replace),
-    up: handleGoBack,
-  };
+  const nav = { part: rest.length ? rest.join(':') : null };
 
   // an album of chant recordings (a choir, a school), opened from the folded „ჩანაწერები“ on the shelf
   if (mapItem?.startsWith('album:')) return <ChantAlbumPage albumId={mapItem.slice(6)} />;
@@ -52,7 +40,7 @@ export const LibraryPage: React.FC = () => {
             <Suspense fallback={null}>
               <VideoList id="p" open={nav.part ?? undefined} onPlay={id => openMapItem(`paisi:${id}`, false, true)} onMove={id => openMapItem(`paisi:${id}`, true, true)} onClose={handleGoBack} />
             </Suspense>
-          ) : open === 'book' ? <BookTab nav={nav} /> : open === 'feasts' ? <FeastsTab group={nav.part} /> : open === 'lives' ? <LivesTab nav={nav} /> : open === 'prayers' ? <PrayersTab key={nav.part} at={nav.part} /> : open === 'sasuliero' ? <SpiritualBooksTab nav={nav} /> : open === 'patriarq' ? <PatriarchLibrary nav={nav} /> : <SynthDownload />}
+          ) : open === 'prayers' ? <PrayersTab key={nav.part} at={nav.part} /> : <SynthDownload />}
         </div>
       )}
     </div>

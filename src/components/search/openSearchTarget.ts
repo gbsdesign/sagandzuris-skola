@@ -20,7 +20,7 @@ export const useOpenSearchTarget = () => {
         window.scrollTo({ top: 0 });
         return;
       case 'song': requestOpen('simghera', o.id); navigateTo('simghera'); return;
-      case 'ancestor': requestOpen('tsinaprebi', String(o.id)); navigateTo('tsinaprebi'); return;
+      case 'ancestor': return; // the ancestors' page left the app on 2026-12-11
       // the page first (it closes an open book), then the book: already on the shelf, the page takes it at once
       case 'library': navigateTo('biblioteka'); requestOpen('biblioteka', o.tab); return;
       case 'feast': openChurchCalendar(o.iso); return;

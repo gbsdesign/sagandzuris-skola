@@ -1,50 +1,31 @@
 import React, { useState } from 'react';
-import {
-  BookOpen, BookText, CalendarDays, ChevronDown, ChevronRight, Disc3, Feather, Globe, Headphones, Landmark, Languages, Library, LoaderCircle,
-  Music, Palette, ScrollText, Sparkles,
-} from 'lucide-react';
+import { CalendarDays, ChevronDown, ChevronRight, Disc3, Headphones, LoaderCircle, Music } from 'lucide-react';
 import { useAuth, useNavigation } from '../../../context';
 import { useAccess } from '../../../hooks/useAccess';
 import { useMembership } from '../../../utils/memberAccess';
-import { askSignIn } from '../../../components/access/SignInPrompt';
 import { openChurchCalendar, todayIso } from '../../../data/churchCalendar';
 import { CHANT_ALBUMS } from '../../../data/chantAlbums';
-import { BOOKS } from '../../../data/libraryBooks';
-import { P_CATEGORIES } from '../../../data/patriarchLibrary';
-import { keptCount } from '../../library/PatriarchLibrary';
 import { useShownAlbums } from '../../../components/maps/CentreAlbums';
 import { OfflineButton } from '../../../components/offline/OfflineButton';
-import { Dot, Hero, Press, Row, Rows, SectionLabel, Small, TopBar, cx } from '../../../components/ui2';
+import { Dot, Press, Row, Rows, SectionLabel, Small, TopBar, cx } from '../../../components/ui2';
 import { triggerHaptic } from '../../../utils/haptics';
-import { lastReading } from '../../library/readingPlace';
 import { exportBusy, useExportState } from '../../library/SynthDownload';
-import { useShelfOrder } from '../../library/Shelf';
 import { PinRound } from '../gza/parts';
 import { Page } from './parts';
 
-// x-biblioteka — the library's front room in the new look: where the reader stopped (a wine card), the books as cloth covers
-// three to a row, all on one screen (no wooden board, plates or lamp), then the recordings and the church calendar.
+// x-biblioteka — the library's front room in the new look: the books as cloth covers, then the recordings and the church
+// calendar. Since 2026-12-11 (the user: „ლოცვანის გარდა ყველა წიგნი და პდფ წაშალე … ვიდეოთეკა დარჩეს … mp3-ები“) the only
+// books are „ლოცვანი“ and „ვიდეოთეკა“: Sacred History, the saints' lives, the feasts, the fathers' books, the ancestors and the
+// Patriarchate's PDFs are gone from the app — don't bring them back unasked.
 
-type CoverId = 'prayers' | 'book' | 'lives' | 'feasts' | 'sasuliero' | 'paisi' | 'tsinaprebi';
+type CoverId = 'prayers' | 'paisi';
 
 /** the cloth: a design-rule colour under index.css `.sg-cloth`'s weave and shade (`-deep`: the bright ones, a darker cloth) */
 const COVERS: { id: CoverId; title: string; cloth: string }[] = [
   { id: 'prayers', title: 'ლოცვანი', cloth: 'bg-wine' },
-  { id: 'book', title: 'საღმრთო ისტორია', cloth: 'bg-sea' },
-  { id: 'lives', title: 'წმიდანთა ცხოვრება', cloth: 'bg-leaf' },
-  // soft hyphens: a long word breaks as a book would break it
-  { id: 'feasts', title: 'დღესას­წაულები', cloth: 'bg-gold sg-cloth-deep' },
-  { id: 'sasuliero', title: 'სასულიერო წიგნები', cloth: 'bg-clay sg-cloth-deep' },
+  // soft hyphen: a long word breaks as a book would break it
   { id: 'paisi', title: 'ვიდეო­თეკა', cloth: 'bg-plum sg-cloth-deep' },
-  { id: 'tsinaprebi', title: 'გაიცანი წინაპრები', cloth: 'bg-ink' },
 ];
-const DEFAULT_ORDER = COVERS.map(c => c.id);
-
-/** the Patriarchate library's categories, right on the front since 2026-11-21 (its own cover is gone) — a mark each */
-const CAT_ICON: Record<string, React.ReactNode> = {
-  bible: <BookOpen />, fathers: <Feather />, saints: <Sparkles />, prayer: <Music />, history: <Landmark />, ilia: <ScrollText />,
-  art: <Palette />, culture: <Library />, words: <Languages />, journals: <CalendarDays />, ru: <Globe />, other: <Globe />,
-};
 
 const Cover: React.FC<{ title: string; cloth: string; onOpen: () => void; className?: string }> = ({ title, cloth, onOpen, className }) => (
   <Press
@@ -87,37 +68,21 @@ const Chev: React.FC = () => <ChevronRight aria-hidden="true" className="size-[1
 
 export const Front: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => {
   const { user, isAdmin } = useAuth();
-  const { navigateTo, handleGoBack } = useNavigation();
+  const { handleGoBack } = useNavigation();
   const access = useAccess();
   const canCal = useMembership().can('calendar');
   const job = useExportState();
-  const last = lastReading();
-  const { order, saved } = useShelfOrder(user?.uid);
   const [chantOpen, toggleChant] = useFold(FOLD_KEYS.chant);
   const [folkOpen, toggleFolk] = useFold(FOLD_KEYS.folk);
   const [folkAll, setFolkAll] = useState(false);
   const folk = useShownAlbums();
   const recordings = access.can('recordings');
 
-  // „გაიცანი წინაპრები“ opens its own page by its section's switch (a guest is asked to sign in); „ვიდეოთეკა“ by the videos'
-  const ancestors = access.section('tsinaprebi');
+  // „ვიდეოთეკა“ shows by the videos' switch
   const videos = access.section('videoebi') === 'open';
-  // a member's own order of the books if they set one once (useShelfOrder), else the board's
-  const ids: CoverId[] = saved
-    ? [...(order.filter(id => DEFAULT_ORDER.includes(id as CoverId)) as CoverId[]), 'paisi']
-    : DEFAULT_ORDER;
-  const covers = [...new Set(ids)]
-    .map(id => COVERS.find(c => c.id === id)!)
-    .filter(c => (c.id === 'paisi' ? videos : c.id === 'tsinaprebi' ? ancestors === 'open' || ancestors === 'locked' : true));
+  const covers = COVERS.filter(c => c.id !== 'paisi' || videos);
+  const open = (id: CoverId) => { triggerHaptic(10); onOpen(id); };
 
-  const open = (id: CoverId) => {
-    triggerHaptic(10);
-    if (id !== 'tsinaprebi') return onOpen(id);
-    if (ancestors === 'open') navigateTo('tsinaprebi');
-    else if (ancestors === 'locked') askSignIn('გაიცანი წინაპრები');
-  };
-
-  const bookTitle = last ? (last.shelf === 'book' ? 'საღმრთო ისტორია' : BOOKS.find(b => b.id === last.book)?.title ?? 'სასულიერო წიგნები') : '';
   const busy = exportBusy(job);
   const shownFolk = folkAll ? folk : folk.slice(0, FOLK_FIRST);
 
@@ -125,43 +90,17 @@ export const Front: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) =>
     <Page>
       <TopBar title="ბიბლიოთეკა" onBack={handleGoBack} right={<><PinRound id="section:biblioteka" /><OfflineButton kind="library" /></>} />
 
-      {last && (
-        <Hero
-          kicker={<>გააგრძელე კითხვა · თავი {last.n}{last.total ? ` / ${last.total}` : ''}</>}
-          title={bookTitle}
-          sub={last.title || undefined}
-          // two steps, the contents and then the chapter, so „უკან“ from the chapter shows the contents
-          action={{ label: 'კითხვა', icon: <BookOpen aria-hidden="true" />, onClick: () => { onOpen(last.steps[0]); window.setTimeout(() => onOpen(last.steps[1]), 0); } }}
-        />
-      )}
-
       <SectionLabel label="წიგნები" />
-      <div className="grid shrink-0 grid-cols-3 gap-2.5 lg:grid-cols-6">
-        {covers.map((c, i) => (
+      <div className="grid shrink-0 grid-cols-2 gap-2.5 lg:grid-cols-4">
+        {covers.map(c => (
           <Cover
             key={c.id}
             title={c.title}
             cloth={c.cloth}
             onOpen={() => open(c.id)}
-            // a seventh book stands in the middle of its row
-            className={covers.length % 3 === 1 && i === covers.length - 1 ? 'col-start-2 lg:col-start-auto' : undefined}
           />
         ))}
       </div>
-
-      {/* the Patriarchate library's books by theme (2026-11-21, the user: „საპატრიარქო ბიბლიოთეკა წაშალო და ხელახლა დაალაგო
-          კატეგორიები … გარე უჯრაზევე … მარტივად“): a row a category opens its books (`patriarq:<category>`) */}
-      <SectionLabel label="წიგნები თემებით" className="mt-1" />
-      <Rows>
-        {P_CATEGORIES.map(c => {
-          const n = keptCount(c);
-          return (
-            <Row key={c.id} lead={<Dot icon={CAT_ICON[c.id] ?? <BookText />} />} title={c.title} wrap
-              sub={`${c.note}${n ? ` · ${n} წიგნი` : ''}`}
-              onClick={() => { triggerHaptic(10); onOpen(`patriarq:${c.id}`); }} />
-          );
-        })}
-      </Rows>
 
       {(user || recordings || folk.length > 0) && (
         <>

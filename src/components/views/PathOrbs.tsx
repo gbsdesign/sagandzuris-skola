@@ -26,7 +26,6 @@ import { LearnChests } from '../pearls/LearnChests';
 import { TokenIcon } from '../pearls/Tokens';
 import { pearlCounts, pearlOf } from '../../utils/pathPearls';
 import { clearTried, useTried } from '../../utils/samosiTry';
-import { useLibraryProgress } from '../../hooks/useBooksRead';
 import { useAccess } from '../../hooks/useAccess';
 import { askSignIn } from '../access/SignInPrompt';
 import { ClassPickerSheet, useAllMyClasses } from '../classes/ClassPicker';
@@ -45,8 +44,7 @@ export const PATH_ORBS: { id: OrbId; label: string }[] = [
   // open at the bottom of „ნასწავლი“ (MasteryFold), its level before its name
   // the id stays „work“ (the member's saved order, the admin's switch); since 2026-11-08 it is „ჩვევები“
   { id: 'work', label: 'ჩვევები' },
-  // since 2026-11-09 (the header's 📚 moved here): opens the library; the ring = its books and lives read
-  { id: 'library', label: 'ბიბლიოთეკა' },
+  // „ბიბლიოთეკა“ (2026-11-09) went with the library's books on 2026-12-11: nothing is left there to count
   // since 2026-11-09 (the header's „კლასი“ moved here): opens my class (several: their window); the ring = attendance
   { id: 'klasi', label: 'კლასი' },
 ];
@@ -108,7 +106,6 @@ export const PathOrbs: React.FC<{ order?: string[]; habits?: React.ReactNode }> 
   const work = useIndependentWork();
   const samosi = useSamosiSummary();
   const newWork = useNewWork();
-  const library = useLibraryProgress();
   const access = useAccess();
   const libraryAccess = access.section('biblioteka');
   const maneraOn = access.on('manera');
@@ -212,18 +209,7 @@ export const PathOrbs: React.FC<{ order?: string[]; habits?: React.ReactNode }> 
             {habits.done + habits.left ? <OrbCount value={habits.done} of={habits.left} color="#1e2f5a" /> : <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-[#1e2f5a]" strokeWidth={1.8} />}
           </PathOrb>
         );
-      case 'library': {
-        // the books and saints' lives marked „წავიკითხე“ — only that number (2026-11-09), the ring = its share of all
-        const pct = library.total ? (100 * library.done) / library.total : 0;
-        return (
-          <PathOrb
-            key={id} label="ბიბლიოთეკა" title={`ბიბლიოთეკა · ${library.done}${library.total ? ` / ${library.total}` : ''} წიგნიდან წაკითხული`}
-            percent={pct} hue="teal" open={false} onClick={() => toggle(id)} index={index}
-          >
-            <OrbCount value={library.done} color="#1f5c55" />
-          </PathOrb>
-        );
-      }
+      case 'library': return null;
       case 'klasi':
         // the attendance: a member's lessons came to of the latest ones, a teacher's members at the last lesson (2026-11-09:
         // numbers, not per cent); the class's logo (or the people) before any lesson is marked

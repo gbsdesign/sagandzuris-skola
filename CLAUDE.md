@@ -749,7 +749,12 @@
   bundle ids + `{fileId: [pages, [bundle, offset, length]…]}` — **generated** by the scripts outside the repo (download → PyMuPDF
   text, legacy AcadNusx / Kolkheti fonts turned to Unicode, lines joined back into paragraphs by the column's right edge → pack →
   upload); not in the repo, re-made in a session when asked.
-- **Library** page (`biblioteka`): საღმრთო ისტორია, დღესასწაულები, წმიდანთა ცხოვრება.
+- **Library** page (`biblioteka`) **since 2026-12-11 = ლოცვანი, ვიდეოთეკა (paisi), the mp3s and albums only** (the user: „ლოცვანის გარდა
+  ყველა წიგნი და პდფ წაშალე ისე რომ ვეღარ ადგეს … ვიდეოთეკა დარჩეს … მპ3-ები“): Sacred History, feasts, saints' lives (`public/lives`
+  except the sayings' 21 icons), the fathers' books, the Patriarchate's PDFs and texts, „გაიცანი წინაპრები“ (page `tsinaprebi` → the
+  home page; its data stays for the frozen games) and the path's „ბიბლიოთეკა“ orb are gone, with their search items and home buttons.
+  `openSaintLife` stays as a no-op for the frozen word game. The notes below on those parts are history. Was:
+  საღმრთო ისტორია, დღესასწაულები, წმიდანთა ცხოვრება.
   Footer church calendar (`data/churchCalendar.ts`, `data/calendar/<year>.json`, made by
   `node scripts/fetch-church-calendar.mjs <year>`). **2027 is computed by the Church's rules (`scripts/calendar-gen`, 2026-11-18)
   until orthodoxy.ge publishes it; `.github/workflows/calendar-update.yml` swaps in the official days by itself.** Don't add

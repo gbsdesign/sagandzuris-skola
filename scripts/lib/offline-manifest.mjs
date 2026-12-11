@@ -1,5 +1,5 @@
 // Offline packs: which files under public/ the app keeps on the device (src/utils/offlineFiles.ts).
-// auto-* packs are light and download by themselves; notes-<book> (a chant book's page pictures) and lives only when
+// auto-* packs are light and download by themselves; notes-<book> (a chant book's page pictures) only when
 // turned on in „ოფლაინ რეჟიმი“. Every file carries its size and a content hash, so a phone fetches only what changed
 // after a new version is published. The build writes offline/index.json + offline/<pack>.json into dist; the dev
 // server answers the same paths (vite.config.ts).
@@ -28,7 +28,6 @@ const packOf = (path, books) => {
   if (top === 'hymn') return 'auto-hymn';
   if (top === 'prayers' || top === 'bible') return 'auto-prayers';
   if (top === 'mtkmeli') return 'auto-mtkmeli';
-  if (top === 'lives') return 'lives';
   // the liturgical books (მედავითნეობა): a pack a collection, turned on in its ☁ (2026-11-23)
   if (top === 'wignebi' && sub) return `wignebi-${folder}`;
   if (top === 'wignebi-x') return 'wignebi-x';
@@ -50,7 +49,7 @@ export function buildOfflinePacks(publicDir) {
     }
   }
   const lists = {};
-  for (const top of ['notes', 'hymn', 'prayers', 'bible', 'mtkmeli', 'lives', 'wignebi', 'wignebi-x']) {
+  for (const top of ['notes', 'hymn', 'prayers', 'bible', 'mtkmeli', 'wignebi', 'wignebi-x']) {
     for (const path of walk(publicDir, top).sort()) {
       const id = packOf(path, books);
       if (!id) continue;

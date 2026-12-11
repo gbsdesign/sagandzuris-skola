@@ -1,15 +1,11 @@
 // Everything the one search (components/search) can find, in one list: the app's functions, the chants of the
-// six services, prayers and the New Testament, the psalter, folk songs, the great chanters and the feasts.
+// six services, prayers and the New Testament, the psalter, folk songs (the chanters and the feasts went with the library's books, 2026-12-11).
 import { SERVICE_LISTS, ServiceName } from './chantLookup';
 import {
   AKATHIST_GROUPS, APOSTLE, GOSPELS, KATHISMAS, MORNING_EVENING, PARAKLISES, PRAYER_HOURS, ANDREW_CANON, CONFESSION_PRAYERS, PSALTER_RULE, VARIOUS_PRAYERS, WEEK_DAYS,
   bibleChapterId, hourClock, prayerTitle, weekPrayerId,
 } from './prayers';
 import { FOLK_SONGS, getFolkRegion } from './songsData';
-import { ANCESTORS } from './ancestorsBios';
-import { FEAST_GROUPS, feastDates } from './library/feasts';
-import { daysBetween, fromIso, todayIso, weekdayGe } from './churchCalendar';
-import { MONTHS_GE } from '../utils/dateNames';
 import { SECTIONS, SectionId } from './sections';
 import { SPECIALS, labelled, sectionOfShortcut, serviceName } from '../utils/shortcuts';
 import { kathismaOfPsalm, matchScore, psalmNumber, searchNormalize, splitTrailingNumber } from '../utils/searchMatch';
@@ -87,9 +83,8 @@ const SECTION_TEXT: Partial<Record<SectionId, [string, string]>> = {
   medavitneobaTopic: ['მედავითნის სასწავლო კურსი', 'მედავითნე კლიროსი ჟამნი ჟამები მწუხრი ცისკარი ექვსფსალმუნი სამოციქულო ტიპიკონი ხმა'],
   chvevebi: ['ლოცვითი ჩვევები', 'ლოცვები დღის წესი'],
   tamashebi: ['მუსიკალური, ქართული და ცოცხალი თამაშები', 'თამაში თამაშები ვიქტორინა სამაგიდო'],
-  tsinaprebi: ['ცნობილი მგალობლები და ჰიმნოგრაფები', 'წინაპრები ბიოგრაფია'],
   gza: ['ჩემი სამუშაო, ჩვევები და ოსტატობა', 'დამოუკიდებელი სამუშაო გეგმა ნასწავლი მარგალიტი სკივრი'],
-  biblioteka: ['საღმრთო ისტორია, დღესასწაულები, ცხოვრებები', 'წიგნები'],
+  biblioteka: ['ლოცვანი, ვიდეოთეკა და ჩანაწერები', 'ლოცვანი ვიდეო ჩანაწერები'],
   videoebi: ['„ეთნოფორი“, მონასტრები, ქართული ფილმები, „წმინდა პაისი“', 'ვიდეო ვიდეოები ეთნოფორი გადაცემა იუთუბი youtube მონასტერი ფილმი კინო სპექტაკლი თეატრი მულტფილმი სერიალი პაისი'],
   eklesiebi: ['საქართველოს ტაძრები რუკაზე, უახლოესი და გზა', 'ეკლესია ეკლესიები მონასტერი მონასტრები ტაძარი ტაძრები რუკა გზა ახლოს'],
 };
@@ -101,16 +96,6 @@ const SPECIAL_TEXT: Record<string, [string, string]> = {
   birthdays: ['ვის როდის აქვს დაბადების დღე', 'დაბადების დღე დღეობა იუბილე'],
   class: ['კლასის გვერდი', 'კლასი მასწავლებელი მოსწავლეები დასწრება პროგრამა'],
 };
-const LIBRARY_TABS: { tab: LibraryTab; title: string; sub: string; keys: string }[] = [
-  { tab: 'book', title: 'საღმრთო ისტორია', sub: 'ბიბლიოთეკა · სვიმონ მჭედლიძე', keys: 'ძველი აღთქმა ბიბლია' },
-  { tab: 'feasts', title: 'დღესასწაულების სია', sub: 'ბიბლიოთეკა · ამ წლის თარიღები', keys: 'დღესასწაული' },
-  { tab: 'lives', title: 'წმიდანთა ცხოვრება', sub: 'ბიბლიოთეკა', keys: 'წმიდანები ცხოვრებანი' },
-];
-
-const ANCESTOR_GROUP: Record<string, string> = { hymnographers: 'ძველი ჰიმნოგრაფი', keepers: 'გალობის მცველი' };
-
-const inDays = (n: number) => (n === 0 ? 'დღეს' : n === 1 ? 'ხვალ' : `${n} დღეში`);
-
 export const buildSearchIndex = (who: SearchWho): SearchItem[] => {
   const out: SearchItem[] = [];
 
@@ -128,8 +113,6 @@ export const buildSearchIndex = (who: SearchWho): SearchItem[] => {
     const [sub, keys] = SPECIAL_TEXT[id] || ['', ''];
     out.push(shortcut(`special:${id}`, 'fn', id === 'calendar' ? 'საეკლესიო კალენდარი' : label, sub, keys));
   }
-  for (const t of LIBRARY_TABS)
-    out.push(item(`library:${t.tab}`, 'fn', t.title, { kind: 'library', tab: t.tab }, { sub: t.sub, keys: t.keys, icon: 'section:biblioteka', section: 'biblioteka' }));
 
   // the chants, one row per chant of each service (its versions are picked on the chant page)
   for (const [service, list] of SERVICE_LISTS) {
@@ -181,24 +164,6 @@ export const buildSearchIndex = (who: SearchWho): SearchItem[] => {
     out.push(item(`song:${s.id}`, 'song', s.title, { kind: 'song', id: s.id },
       { sub: place ? `${region.nameGe} · ${place}` : region.nameGe, keys: `${s.municipality || ''} სიმღერა`, section: 'simghera' }));
   }
-
-  // the great chanters
-  for (const a of ANCESTORS) {
-    const g = ANCESTOR_GROUP[a.group];
-    out.push(item(`ancestor:${a.id}`, 'ancestor', a.name, { kind: 'ancestor', id: a.id },
-      { sub: a.years ? `${g} · ${a.years}` : g, keys: 'მგალობელი', section: 'tsinaprebi' }));
-  }
-
-  // feasts, with their next day (this year or the next)
-  const today = todayIso();
-  const year = fromIso(today).getFullYear();
-  FEAST_GROUPS.forEach((g, gi) => g.feasts.forEach((f, fi) => {
-    const next = [...feastDates(f, year), ...feastDates(f, year + 1)].filter(d => d >= today).sort()[0];
-    if (!next) return;
-    const d = fromIso(next);
-    out.push(item(`feast:${gi}:${fi}`, 'feast', f.name, { kind: 'feast', iso: next },
-      { sub: `${d.getDate()} ${MONTHS_GE[d.getMonth()]}, ${weekdayGe(next)} · ${inDays(daysBetween(today, next))}`, keys: `${g.title} ${f.rule || ''}` }));
-  }));
 
   return out;
 };

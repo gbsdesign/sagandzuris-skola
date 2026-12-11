@@ -106,7 +106,6 @@ const VideosPageLazy = page(() => import('../pages/VideosPage'), 'VideosPage');
 const AdminPanelPage = page(() => import('../pages/AdminPanelPage'), 'AdminPanelPage');
 const AdminV2 = page(() => import('../pages/v2/admini/AdminV2'), 'AdminV2');
 const ClassPage = page(() => import('../pages/ClassPage'), 'ClassPage');
-const AncestorsPage = page(() => import('../pages/AncestorsPage'), 'AncestorsPage');
 const PrayerPage = page(() => import('../pages/PrayerPage'), 'PrayerPage');
 const CommemorationPage = page(() => import('../pages/CommemorationPage'), 'CommemorationPage');
 const LibraryPage = page(() => import('../pages/LibraryPage'), 'LibraryPage');
@@ -139,7 +138,6 @@ const LettersPage = page(() => import('../pages/v2/tserilebi/LettersPage'), 'Let
 const BirthdaysScreen = page(() => import('../pages/v2/dabadebis/BirthdaysScreen'), 'BirthdaysScreen');
 const GalobaV2 = page(() => import('../pages/v2/galoba/GalobaV2'), 'GalobaV2');
 const LibraryV2 = page(() => import('../pages/v2/library/LibraryV2'), 'LibraryV2');
-const AncestorsV2 = page(() => import('../pages/v2/library/AncestorsV2'), 'AncestorsV2');
 // ლოცვანი, a prayer and მოსახსენებელი in the new look (pages/v2/lotsva)
 const LotsvaniScreen = page(() => import('../pages/v2/lotsva/LotsvaniScreen'), 'LotsvaniScreen');
 const PrayerScreen = page(() => import('../pages/v2/lotsva/PrayerScreen'), 'PrayerScreen');
@@ -278,6 +276,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({ logoUrl }) => {
 
   // the birthdays are for admitted members (and staff) only
   if (currentPage === 'birthdays' && !(user && access.member)) return homeEl;
+  // „გაიცანი წინაპრები“ left the app with the library's books on 2026-12-11: an old link or step shows the home page
+  if (currentPage === 'tsinaprebi') return homeEl;
 
   // signed out (e.g. "back" after leaving): the profile has nothing to show
   if (currentPage === 'profile' && (access.kids || (!user && !loading))) return nl && !user ? <LockedPage what="პროფილი" /> : homeEl;
@@ -297,9 +297,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({ logoUrl }) => {
   if (nl && currentPage === 'biblioteka' && (mapItem ?? '').split(':')[0] === 'prayers') return <LotsvaniScreen />;
   if (nl && currentPage === 'prayer') return <PrayerScreen />;
   if (nl && currentPage === 'commemoration') return <CommemorationScreen />;
-  // the library and „გაიცანი წინაპრები“ in the new look (stage 6b, pages/v2/library)
+  // the library in the new look (stage 6b, pages/v2/library)
   if (nl && currentPage === 'biblioteka') return <LibraryV2 />;
-  if (nl && currentPage === 'tsinaprebi') return <AncestorsV2 />;
   // the games' hub, a kind's list and an open game in its frame (stage 7, pages/v2/tamashebi)
   if (nl && currentPage === 'games') return <GamesV2 />;
   // the reader's course and books, and the admission pages, draw their own bars (stage 7)
@@ -356,7 +355,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({ logoUrl }) => {
 
           {currentPage === 'gz' && <PathPageBody />}
 
-          {currentPage === 'tsinaprebi' && <AncestorsPage />}
 
           {currentPage === 'prayer' && <PrayerPage />}
 
