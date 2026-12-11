@@ -50,7 +50,7 @@ export const HomeBarView: React.FC<{
   onSearch?: () => void; onProfile?: () => void; photo?: string;
 }> = ({ logoUrl, count, onBell, menu, onSearch, onProfile, photo }) => (
   // the bar's ground is the user's red leather with its crosses (2026-12-11, „კი“ — as on the computer's bar): the file exactly
-  // as he sent it, repeated across the bar — only CSS fits it; the name stands light on it
+  // as he sent it, repeated across the bar — only CSS fits it, at 42% over cream (see index.css); the name stands dark on it
   <header className="safe-top relative z-[2] border-b border-night-surf/20 sg-leather-bar lg:hidden">
     <div className="relative mx-auto flex w-full max-w-4xl items-center gap-2 px-4 pt-3.5 pb-2.5 max-[389px]:gap-1.5 max-[389px]:px-3">
       <img src={logoUrl} alt="საგანძურის სკოლის ლოგო" className="size-tap shrink-0 rounded-field bg-surf object-cover max-[389px]:size-10" referrerPolicy="no-referrer" />
@@ -60,7 +60,7 @@ export const HomeBarView: React.FC<{
       </RoundButton>
       {menu
         ? <div className="flex min-w-0 flex-1">{menu}</div>
-        : <div className="min-w-0 flex-1 truncate text-head font-bold tracking-tight text-night-ink [text-shadow:0_1px_2px_var(--color-night-surf),0_0_10px_var(--color-night-surf)]">საგანძურის სკოლა</div>}
+        : <div className="min-w-0 flex-1 truncate text-head font-bold tracking-tight sg-leather-ink">საგანძურის სკოლა</div>}
       {/* 36px rounds (a 44px finger still hits them), so „განყოფილებები“ keeps its whole name on a phone */}
       {onSearch && (
         <RoundButton label="ძებნა" size={36} onClick={onSearch}>

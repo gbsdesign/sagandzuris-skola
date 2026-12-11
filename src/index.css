@@ -615,22 +615,32 @@ html.sg-new .sg-lib-auto > span > button[aria-haspopup] svg { width: 20px; heigh
 /* the home page's buttons (გალობა · სიმღერა · ლოცვანი and the other sections' card) lie on the user's red leather with its
    crosses (2026-12-11, „ღილაკების უკან ფონიც ეგ“): the file exactly as he sent it, at its own size, repeated — never
    re-encoded or tinted; the words and icons light with a soft dark shadow so they read on the red */
-/* a pale wash laid OVER the red leather (2026-12-11, the user: „ძაან მკვეთრი წითელია“, then „უფრო ბაცი“):
-   a see-through light layer drawn by the browser on top — the file itself stays exactly as he sent it */
-:root { --sg-leather-dusk: rgb(240 222 212 / 0.6); }
-/* the top bars (the computer's and the phone's) on the same leather and dusk */
-.sg-leather-bar {
-  background: linear-gradient(var(--sg-leather-dusk), var(--sg-leather-dusk)),
-    url('/home/zoli-tsiteli.jpg') center / auto 144px repeat-x var(--color-wine);
+/* the red leather itself made see-through (2026-12-11, the user: „ზემოდან ბაცი მოხსენი, დატოვე ორიგინალი, მარა ფოტო გახადე
+   თავად ბაცი“): no layer over it — the browser draws the untouched file at 42% over a light cream ground, so the red looks pale;
+   the words turn dark with a soft light glow so they read on it */
+.sg-leather-bar, .sg-leather-card {
+  position: relative;
+  isolation: isolate;
+  background: #f6ede4 !important;
+  color: #3b1512 !important;
 }
-.sg-leather-card {
-  background: linear-gradient(var(--sg-leather-dusk), var(--sg-leather-dusk)),
-    url('/home/zoli-tsiteli.jpg') center / auto 230px repeat var(--color-wine) !important;
-  color: #fff8ee !important;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 12px rgb(0 0 0 / 0.65);
+.sg-leather-bar::before, .sg-leather-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.42;
 }
-.sg-leather-card svg { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.8)); }
-.sg-leather-card button:active { background-color: rgb(255 255 255 / 0.12); }
+.sg-leather-bar::before { background: url('/home/zoli-tsiteli.jpg') center / auto 144px repeat-x; }
+.sg-leather-card::before { background: url('/home/zoli-tsiteli.jpg') center / auto 230px repeat; }
+.sg-leather-ink, .sg-leather-card {
+  color: #3b1512 !important;
+  text-shadow: 0 1px 1px rgb(255 248 240 / 0.85), 0 0 8px rgb(255 248 240 / 0.75);
+}
+.sg-leather-card svg { filter: drop-shadow(0 1px 1px rgb(255 248 240 / 0.8)); }
+.sg-leather-card button:active { background-color: rgb(59 21 18 / 0.08); }
 
 /* the light words lying straight on the home drawing (2026-12-10, the drawing is pale where the mountain photo was dark):
    „სწავლა“, „სხვა განყოფილებები“ (sg-photo-text) and the bare light tiles (მხარდაჭერა…) get the same soft dark shadow as the
