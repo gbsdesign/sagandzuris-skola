@@ -60,7 +60,7 @@ export const HomeBarView: React.FC<{
       </RoundButton>
       {menu
         ? <div className="flex min-w-0 flex-1">{menu}</div>
-        : <div className="min-w-0 flex-1 truncate text-head font-bold tracking-tight text-night-ink [text-shadow:0_1px_3px_var(--color-night-surf)]">საგანძურის სკოლა</div>}
+        : <div className="min-w-0 flex-1 truncate text-head font-bold tracking-tight text-night-ink [text-shadow:0_1px_2px_var(--color-night-surf),0_0_10px_var(--color-night-surf)]">საგანძურის სკოლა</div>}
       {/* 36px rounds (a 44px finger still hits them), so „განყოფილებები“ keeps its whole name on a phone */}
       {onSearch && (
         <RoundButton label="ძებნა" size={36} onClick={onSearch}>

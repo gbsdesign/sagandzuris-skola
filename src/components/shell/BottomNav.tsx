@@ -139,7 +139,7 @@ export const DeskBarView: React.FC<{
     <header className="sg-desk relative z-[2] hidden border-b border-night-surf/20 sg-leather-bar lg:block">
       <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-6">
         <img src={logoUrl} alt="საგანძურის სკოლის ლოგო" className="size-tap shrink-0 rounded-field bg-surf object-cover" referrerPolicy="no-referrer" />
-        <span className="mr-3 shrink-0 text-head font-bold tracking-tight whitespace-nowrap text-night-ink [text-shadow:0_1px_3px_var(--color-night-surf)]">საგანძურის სკოლა</span>
+        <span className="mr-3 shrink-0 text-head font-bold tracking-tight whitespace-nowrap text-night-ink [text-shadow:0_1px_2px_var(--color-night-surf),0_0_10px_var(--color-night-surf)]">საგანძურის სკოლა</span>
         <nav aria-label="მთავარი მენიუ" className="flex min-w-0 flex-1 items-center gap-1">
           {items.map(it => {
             const active = it.id === on;
@@ -154,7 +154,7 @@ export const DeskBarView: React.FC<{
                 className={cx(
                   'flex h-tap shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-body whitespace-nowrap transition active:scale-95',
                   '[&_svg]:size-[18px] [&_svg]:shrink-0',
-                  active ? 'bg-tint font-bold text-wine [&_svg]:stroke-2' : 'font-bold text-night-ink [text-shadow:0_1px_3px_var(--color-night-surf)] hover:bg-night-surf/20 [&_svg]:stroke-[1.75]',
+                  active ? 'bg-tint font-bold text-wine [&_svg]:stroke-2' : 'font-bold text-night-ink [text-shadow:0_1px_2px_var(--color-night-surf),0_0_10px_var(--color-night-surf)] hover:bg-night-surf/20 [&_svg]:stroke-[1.75]',
                   FOCUS,
                 )}
               >
