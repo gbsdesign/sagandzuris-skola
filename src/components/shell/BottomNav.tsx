@@ -134,10 +134,12 @@ export const DeskBarView: React.FC<{
 }> = ({ logoUrl, items, active: on, unread, onGo: go, onSearch, bell, onBell }) => {
   const [query, setQuery] = useState('');
   return (
-    <header className="sg-desk relative z-[2] hidden border-b border-line bg-surf lg:block">
+    // the bar's ground is the user's red leather with its crosses (2026-12-11, „აი ეს“): the file exactly as he sent it,
+    // repeated across the bar at 144px high — only CSS fits it, the pixels are never touched; words stand light on it
+    <header className="sg-desk relative z-[2] hidden border-b border-night-surf/20 bg-wine bg-[url(/home/zoli-tsiteli.jpg)] bg-[length:auto_144px] bg-center bg-repeat-x lg:block">
       <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-3 px-6">
         <img src={logoUrl} alt="საგანძურის სკოლის ლოგო" className="size-tap shrink-0 rounded-field bg-surf object-cover" referrerPolicy="no-referrer" />
-        <span className="mr-3 shrink-0 text-head font-bold tracking-tight whitespace-nowrap">საგანძურის სკოლა</span>
+        <span className="mr-3 shrink-0 text-head font-bold tracking-tight whitespace-nowrap text-night-ink [text-shadow:0_1px_3px_var(--color-night-surf)]">საგანძურის სკოლა</span>
         <nav aria-label="მთავარი მენიუ" className="flex min-w-0 flex-1 items-center gap-1">
           {items.map(it => {
             const active = it.id === on;
@@ -152,7 +154,7 @@ export const DeskBarView: React.FC<{
                 className={cx(
                   'flex h-tap shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-body whitespace-nowrap transition active:scale-95',
                   '[&_svg]:size-[18px] [&_svg]:shrink-0',
-                  active ? 'bg-tint font-bold text-wine [&_svg]:stroke-2' : 'font-semibold text-mut hover:bg-soft [&_svg]:stroke-[1.75]',
+                  active ? 'bg-tint font-bold text-wine [&_svg]:stroke-2' : 'font-bold text-night-ink [text-shadow:0_1px_3px_var(--color-night-surf)] hover:bg-night-surf/20 [&_svg]:stroke-[1.75]',
                   FOCUS,
                 )}
               >
