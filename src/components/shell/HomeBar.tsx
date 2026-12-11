@@ -51,7 +51,7 @@ export const HomeBarView: React.FC<{
 }> = ({ logoUrl, count, onBell, menu, onSearch, onProfile, photo }) => (
   // the bar's ground is the user's red leather with its crosses (2026-12-11, „კი“ — as on the computer's bar): the file exactly
   // as he sent it, repeated across the bar — only CSS fits it; the name stands light on it
-  <header className="safe-top relative z-[2] border-b border-night-surf/20 bg-wine bg-[url(/home/zoli-tsiteli.jpg)] bg-[length:auto_144px] bg-center bg-repeat-x lg:hidden">
+  <header className="safe-top relative z-[2] border-b border-night-surf/20 sg-leather-bar lg:hidden">
     <div className="relative mx-auto flex w-full max-w-4xl items-center gap-2 px-4 pt-3.5 pb-2.5 max-[389px]:gap-1.5 max-[389px]:px-3">
       <img src={logoUrl} alt="საგანძურის სკოლის ლოგო" className="size-tap shrink-0 rounded-field bg-surf object-cover max-[389px]:size-10" referrerPolicy="no-referrer" />
       {/* the 🔔 stands right by the logo, before the name (2026-11-22, the user's mark on the screenshot) */}
