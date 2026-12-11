@@ -449,7 +449,7 @@
   `placeIdOf`), each photo loaded only when shown (Place Details Photos, 1 000/month free) with its author + „Google Maps“; the gallery shows Wikimedia's first, ‹ ›. The key
   lives in `settings/googlePlaces { key }`, pasted by an admin in `GoogleKeyBox` at the page's bottom (the user makes it in the
   Firebase project's Cloud console, held to the site's addresses and Places API (New)). Gogoladze's map waits for its link (the user
-  sends it from his app's ⋮ → share); its photos and list are to show only to admins until he gives permission (tedo881@gmail.com).
+  sends it from his app's ⋮ → share); its photos and list are to show only to admins until he gives permission.
   **Tidied the same night (the user: „დახვეწილი, მარტივად აღსაქმელი … დაიწყე“, answer „ყველა 1–7“)**: the first screen = the search
   on top, one line of numbers, three tiles in one row (`WaysRow`: ახლოს · ტაძრობა · წიგნაკი — no big button or cards), „ბოლოს
   ნანახი“ (`RecentRow`, the device's `sg-church-recent`, ≤ 6, written on `open` — `rememberChurch` in `utils/churchShare.ts`), then the
