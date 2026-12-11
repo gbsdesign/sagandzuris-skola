@@ -5,7 +5,6 @@ import { FOLK_SONGS } from '../data/songsData';
 import { categoryOf } from '../utils/pathItems';
 import { requestOpen } from '../utils/searchOpen';
 import { triggerHaptic } from '../utils/haptics';
-import { openSaintLife } from '../data/saintLives';
 import { openFilm } from '../components/attach/openFilm';
 
 /** What tapping an item's name does: a chant opens its notes, a song its place on the map; null when neither can.
@@ -21,7 +20,7 @@ export const usePathItemOpener = () => {
     if (kind === 'video') return () => { triggerHaptic(10); openFilm(id.slice(2), title ?? 'ვიდეო'); };
     if (kind === 'wigni') {
       const at = id.slice(2);
-      if (at.startsWith('life:')) return () => { triggerHaptic(10); openSaintLife(at.slice(5)); };
+      if (at.startsWith('life:')) return null; // the saints' lives left the app on 2026-12-11
       return () => { triggerHaptic(10); requestOpen('biblioteka', at); navigateTo('biblioteka'); };
     }
     if (kind === 'abituri') return () => { triggerHaptic(10); navigateTo('abituri'); };

@@ -11,7 +11,6 @@ import { ClassLogo } from '../../../components/classes/ClassLogo';
 import { askSignIn } from '../../../components/access/SignInPrompt';
 import { useHabitsToday } from '../../../components/habits/useHabits';
 import { useAccess } from '../../../hooks/useAccess';
-import { useLibraryProgress } from '../../../hooks/useBooksRead';
 import { useMyAttendance, useTeachingAttendance } from '../../../hooks/useAttendanceShare';
 import { moveItem, ordered, usePathOrder } from '../../../utils/pathOrder';
 import { useKabaSettings } from '../../../utils/kabaArt';
@@ -143,7 +142,6 @@ export const GzaList: React.FC<{ onOpen: (item: 'samosi' | 'sagandzuri' | 'chvev
   const isNew = useIsNewMember(stats, confirmed);
   const samosi = useSamosiSummary();
   const kaba = useKabaSettings();
-  const library = useLibraryProgress();
   const habits = useHabitsToday();
   const work = useIndependentWork();
   const newWork = useNewWork();
@@ -200,8 +198,7 @@ export const GzaList: React.FC<{ onOpen: (item: 'samosi' | 'sagandzuri' | 'chvev
       case 'library':
         return {
           id, title: 'ბიბლიოთეკა', sub: isNew ? 'წაკითხული წიგნები' : 'წაკითხული წიგნი',
-          share: library.total ? library.done / library.total : 0, center: <RingText>{`${library.done}`}</RingText>,
-          count: `${library.done}`, onClick: toLibrary,
+          share: 0, center: null, onClick: toLibrary,
         };
       case 'klasi':
         return {

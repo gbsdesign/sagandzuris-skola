@@ -6,10 +6,8 @@ import { Card, cx, Dot, FOCUS, Hero, Press, RoundButton, Row, Rows, SectionLabel
 import {
   addDays, dayMonthGe, oldDayMonthGe, todayIso, useCalendarDay, weekdayGe,
 } from '../../../data/churchCalendar';
-import { openSaintLife } from '../../../data/saintLives';
 import { readingsOf } from '../../../utils/dayReadings';
-import { triggerHaptic } from '../../../utils/haptics';
-import { feastTitle, inDaysText, ISO_RE, nextGreatFeast, readingShort, saintLife, saintName, saintSub, yearOf } from './calendarBits';
+import { feastTitle, inDaysText, ISO_RE, nextGreatFeast, readingShort, saintName, saintSub, yearOf } from './calendarBits';
 import { DateSheet } from './DateSheet';
 import { ReadingsSheet } from './ReadingsSheet';
 import { DayText } from './DayText';
@@ -76,18 +74,9 @@ export const CalendarPage: React.FC = () => {
         <section className="flex shrink-0 flex-col gap-2">
           <SectionLabel label={iso === today ? 'დღეს იხსენიებიან' : 'ამ დღეს იხსენიებიან'} />
           <Rows>
-            {saints.map((s, i) => {
-              const life = saintLife(s);
-              return (
-                <Row
-                  key={i}
-                  title={saintName(s)}
-                  sub={saintSub(s.d)}
-                  wrap
-                  onClick={life ? () => { triggerHaptic(8); openSaintLife(life); } : undefined}
-                />
-              );
-            })}
+            {saints.map((s, i) => (
+              <Row key={i} title={saintName(s)} sub={saintSub(s.d)} wrap />
+            ))}
           </Rows>
         </section>
       )}

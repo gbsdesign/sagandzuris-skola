@@ -25,7 +25,6 @@ export const SECTIONS: SectionDef[] = [
   { id: 'medavitneobaTopic', label: 'მედავითნეობა', page: 'medavitneoba', hint: 'მედავითნის სასწავლო კურსი' },
   { id: 'chvevebi', label: 'ჩვევები', page: 'gz', hint: 'ლოცვები ჩვევებიდან იხსნება' },
   { id: 'tamashebi', label: 'თამაშები', page: 'games', hint: 'გვერდი „სახალისო“ — მუსიკალური, ქართული, ცოცხალი' },
-  { id: 'tsinaprebi', label: 'გაიცანი წინაპრები', page: 'tsinaprebi' },
   { id: 'gza', label: 'საგანძურის გზა', page: 'gz' },
   { id: 'biblioteka', label: 'ბიბლიოთეკა', page: 'biblioteka' },
   // „ეთნოფორი“'s films: songs on the map by region + the full episodes (pages/VideosPage.tsx), open to everyone

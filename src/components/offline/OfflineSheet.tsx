@@ -322,16 +322,10 @@ export const OfflineSheet: React.FC<{ kind: OfflineKind; onClose: () => void }> 
   const body = (() => {
     if (!s.supported) return <p className="text-body leading-relaxed text-mut">ამ ბრაუზერში ოფლაინ რეჟიმი ვერ იმუშავებს. სცადეთ Chrome-ის ან Safari-ის ახალი ვერსია.</p>;
     if (kind === 'library') {
-      const lives = s.packs.find(p => p.id === 'lives');
       // „დასაზუსტებელი“ is the admins' sorting box, not a list for members (as on the library's shelf)
       const albums = groups.filter(g => g.section === 'albums' && (g.id !== 'a:unsure' || isAdmin));
       return (
         <>
-          {lives && (
-            <Part title="წიგნები">
-              <PackRow s={s} p={lives} title="წმიდანთა ცხოვრებანი" count="ცხოვრებანი და ხატები" est={est} />
-            </Part>
-          )}
           {albums.length > 0 && <Part title="ჩანაწერები · ალბომები"><Groups s={s} groups={albums} est={est} /></Part>}
         </>
       );

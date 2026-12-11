@@ -2,32 +2,28 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AudioLines, CalendarDays, ChevronRight, ListVideo, Loader2 } from 'lucide-react';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '../../firebase';
-import { GrapeBunch, Rosette, VineLeaf } from '../../components/home/PlateOrnaments';
 import { useAuth } from '../../context/AuthContext';
 import { SectionTitle } from './BookHead';
-import { lastReading } from './readingPlace';
 import { exportBusy, useExportState } from './SynthDownload';
 import { ChantRecordings } from './ChantRecordings';
 import { FolkAlbums } from './FolkAlbums';
 import { openChurchCalendar, todayIso } from '../../data/churchCalendar';
 import { useMembership } from '../../utils/memberAccess';
 import { triggerHaptic } from '../../utils/haptics';
-import { useNavigation } from '../../context';
 import { useAccess } from '../../hooks/useAccess';
-import { askSignIn } from '../../components/access/SignInPrompt';
 import { PAISI_PARTS } from '../../data/paisiVideos';
 
 // The library's front room: the books standing on a wooden shelf (a cover opens the book), the place
 // the reader stopped, and the chant recordings on a shelf of their own.
 
 // `paisi` = the „ვიდეოთეკა“ shelf's St Paisios (2026-11-09), a film in it `paisi:<YouTube id>`
-export type ShelfId = 'book' | 'lives' | 'feasts' | 'prayers' | 'sasuliero' | 'patriarq' | 'audio' | 'paisi';
-export const SHELF_IDS: ShelfId[] = ['book', 'lives', 'feasts', 'prayers', 'sasuliero', 'patriarq', 'audio', 'paisi'];
+// since 2026-12-11 the only books are „ლოცვანი“ and „ვიდეოთეკა“ (the user had every other book and PDF removed)
+export type ShelfId = 'prayers' | 'audio' | 'paisi';
+export const SHELF_IDS: ShelfId[] = ['prayers', 'audio', 'paisi'];
 
 type Orn = React.FC<{ color: string; className?: string }>;
 /** shape = the binding's proportions: the books are not all of one height, as on a real shelf */
-// `tsinaprebi` = „გაიცანი წინაპრები“, a book since 2026-11-09 that opens its own page
-interface Cover { id: Exclude<ShelfId, 'audio' | 'paisi'> | 'tsinaprebi'; title: string; note: string; cloth: string; deep: string; Orn: Orn; shape: string }
+interface Cover { id: Exclude<ShelfId, 'audio' | 'paisi'>; title: string; note: string; cloth: string; deep: string; Orn: Orn; shape: string }
 
 // a Bolnisi cross: four arms widening to notched ends
 const BolnisiCross: Orn = ({ color, className }) => (
@@ -39,47 +35,9 @@ const BolnisiCross: Orn = ({ color, className }) => (
   </svg>
 );
 
-// an open book with a small cross above it
-const OpenBook: Orn = ({ color, className }) => (
-  <svg viewBox="0 0 100 100" className={className} aria-hidden>
-    <path d="M47 6 h6 v8 h8 v6 h-8 v12 h-6 v-12 h-8 v-6 h8 Z" fill={color} />
-    <path d="M48 44 Q30 34 8 38 L8 84 Q30 80 48 90 Z M52 44 Q70 34 92 38 L92 84 Q70 80 52 90 Z" fill={color} />
-    <path d="M16 50 Q30 47 41 53 M16 60 Q30 57 41 63 M16 70 Q30 67 41 73 M84 50 Q70 47 59 53 M84 60 Q70 57 59 63 M84 70 Q70 67 59 73" stroke="#000" strokeOpacity="0.28" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-  </svg>
-);
-
-// a portrait medallion: an oval frame with a bust in it, a small cross above
-const Portrait: Orn = ({ color, className }) => (
-  <svg viewBox="0 0 100 100" className={className} aria-hidden>
-    <path d="M47 2 h6 v6 h6 v5 h-6 v8 h-6 v-8 h-6 v-5 h6 Z" fill={color} />
-    <ellipse cx="50" cy="60" rx="30" ry="36" fill="none" stroke={color} strokeWidth="6" />
-    <circle cx="50" cy="50" r="11" fill={color} />
-    <path d="M28 86 Q30 66 50 66 Q70 66 72 86 Q61 94 50 94 Q39 94 28 86 Z" fill={color} />
-  </svg>
-);
-
-// a stack of three books standing on a shelf, a cross over them — the Patriarchate's library
-const BookStack: Orn = ({ color, className }) => (
-  <svg viewBox="0 0 100 100" className={className} aria-hidden>
-    <path d="M47 2 h6 v7 h7 v5 h-7 v10 h-6 v-10 h-7 v-5 h7 Z" fill={color} />
-    <rect x="14" y="34" width="20" height="54" rx="2" fill={color} />
-    <rect x="38" y="30" width="22" height="58" rx="2" fill={color} />
-    <rect x="62" y="38" width="22" height="50" rx="2" fill={color} transform="rotate(8 73 88)" />
-    <path d="M18 44 h12 M18 78 h12 M42 40 h14 M42 78 h14" stroke="#000" strokeOpacity="0.28" strokeWidth="2.6" strokeLinecap="round" />
-    <rect x="8" y="90" width="84" height="5" rx="2" fill={color} />
-  </svg>
-);
-
 // cloth bindings: burgundy, forest green, night blue, deep violet, leather brown — dark and quiet, with gilt lines
 export const COVERS: Cover[] = [
-  { id: 'book', title: 'საღმრთო ისტორია', note: 'ძველი აღთქმა', cloth: '#7a2430', deep: '#4e141b', Orn: GrapeBunch, shape: 'aspect-[5/7]' },
-  // a soft hyphen: on a narrow phone the long word breaks as a book would break it
-  { id: 'lives', title: 'წმიდანთა ცხოვრება', note: 'წლის ყოველი დღე', cloth: '#35553f', deep: '#1f3527', Orn: VineLeaf, shape: 'aspect-[5/7.25]' },
-  { id: 'feasts', title: 'დღესას­წაულები', note: 'ამ წლის თარიღები', cloth: '#2c4268', deep: '#18273f', Orn: Rosette, shape: 'aspect-[5/6.8]' },
   { id: 'prayers', title: 'ლოცვანი', note: 'დილა და საღამო', cloth: '#5a3a5e', deep: '#33203a', Orn: BolnisiCross, shape: 'aspect-[5/6.45]' },
-  { id: 'sasuliero', title: 'სასულიერო წიგნები', note: 'წმიდა მამები', cloth: '#6b4a2e', deep: '#3a2716', Orn: OpenBook, shape: 'aspect-[5/7.1]' },
-  { id: 'patriarq', title: 'საპატრიარქოს ბიბლიოთეკა', note: '1,500-ზე მეტი წიგნი', cloth: '#4a3a6b', deep: '#2a2040', Orn: BookStack, shape: 'aspect-[5/7.2]' },
-  { id: 'tsinaprebi', title: 'გაიცანი წინაპრები', note: 'მგალობლები', cloth: '#2c5a5c', deep: '#173638', Orn: Portrait, shape: 'aspect-[5/6.9]' },
 ];
 const COVER_IDS: string[] = COVERS.map(c => c.id);
 
@@ -204,22 +162,17 @@ export const Shelf: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) =>
   const job = useExportState();
   // the church calendar is for members a superadmin gave it to (utils/memberAccess); for others it does not show
   const canCal = useMembership().can('calendar');
-  const last = lastReading();
   // a member's own order of the books, if they set one before (the arranging was removed with the plates, 2026-10-25)
   const { order } = useShelfOrder(user?.uid);
   const perRow = usePerRow();
   // the cover swings open, then the book's page comes
   const [opening, setOpening] = useState<string | null>(null);
   const busy = useRef(false);
-  const { navigateTo } = useNavigation();
   const access = useAccess();
-  // „გაიცანი წინაპრები“ opens its own page, by its section's switch (a guest is asked to sign in)
-  const ancestors = access.section('tsinaprebi');
   const videos = access.section('videoebi') === 'open';
-  const go = (id: string) => (id === 'tsinaprebi' ? navigateTo('tsinaprebi') : onOpen(id));
+  const go = (id: string) => onOpen(id);
   const openBook = (id: string) => {
     if (busy.current) return;
-    if (id === 'tsinaprebi' && ancestors !== 'open') { if (ancestors === 'locked') askSignIn('გაიცანი წინაპრები'); return; }
     if (reducedMotion()) return go(id);
     busy.current = true;
     setOpening(id);
@@ -227,30 +180,11 @@ export const Shelf: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) =>
   };
   const covers = order
     .map(id => COVERS.find(c => c.id === id))
-    .filter((c): c is Cover => Boolean(c) && (c!.id !== 'tsinaprebi' || ancestors === 'open' || ancestors === 'locked'));
+    .filter((c): c is Cover => Boolean(c));
   const rows = Array.from({ length: Math.ceil(covers.length / perRow) }, (_, i) => covers.slice(i * perRow, (i + 1) * perRow));
 
   return (
     <div className="space-y-7">
-      {/* where the reader stopped */}
-      {last && (
-        <button
-          type="button"
-          // two steps, the contents and then the chapter, so "back" from the chapter shows the contents
-          onClick={() => { onOpen(last.steps[0]); window.setTimeout(() => onOpen(last.steps[1]), 0); }}
-          className="group w-full flex items-center gap-3.5 min-h-16 rounded-2xl bg-[#fffdf8] ring-1 ring-[#e8dcc8] hover:ring-[#7a2028]/30 shadow-[0_1px_2px_rgba(42,32,23,0.04),0_10px_24px_-20px_rgba(42,32,23,0.45)] px-3.5 py-2.5 text-left cursor-pointer transition"
-        >
-          <MiniCover id={last.shelf} />
-          <span className="flex-1 min-w-0">
-            <span className="block text-xs font-bold text-[#9a7438]">გააგრძელე კითხვა · თავი {last.n}</span>
-            <span className="mt-0.5 block font-serif-ge text-[15px] font-semibold leading-snug text-[#2a2017] truncate">
-              {last.title || (last.shelf === 'book' ? 'საღმრთო ისტორია' : 'სასულიერო წიგნები')}
-            </span>
-          </span>
-          <ChevronRight className="w-5 h-5 shrink-0 text-[#cdbba3] group-hover:text-[#7a2028] group-hover:translate-x-0.5 transition-all" />
-        </button>
-      )}
-
       {/* the books: cloth covers on light boards, one board under each row; a row with room left keeps its books
           in the middle (a phone: two, two and one) — no plates, no lamp, nothing to read under them */}
       <section aria-label="წიგნები" className="pt-3 space-y-8">
@@ -259,7 +193,7 @@ export const Shelf: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) =>
             <div className="relative z-[1] flex items-end justify-center gap-7 min-[400px]:gap-9 sm:gap-8 px-3">
               {row.map(c => (
                 <div key={c.id} className="w-[40%] max-w-[148px] sm:w-[26%] lg:w-[14%]">
-                  <BookCover cover={c} onOpen={() => openBook(c.id)} opening={opening === c.id} marked={!!last && c.id === last.shelf} />
+                  <BookCover cover={c} onOpen={() => openBook(c.id)} opening={opening === c.id} marked={false} />
                 </div>
               ))}
             </div>

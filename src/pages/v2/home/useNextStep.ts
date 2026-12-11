@@ -6,13 +6,11 @@ import { useAccess } from '../../../hooks/useAccess';
 import { useMyAllClasses } from '../../../hooks/useShellCounts';
 import { georgiaToday } from '../../../utils/psalter';
 import { chantLookupNow, useChantLookupReady } from '../../../data/chantLookupLazy';
-import { lastReading } from '../../library/readingPlace';
-import { BOOKS } from '../../../data/libraryBooks';
 import { openAiLesson } from '../../../components/aiLesson/open';
 import { dueReviews, lessonSoon, pickNext, recentPieces, songOfPiece, type Learning, type NextStep } from './nextStep';
 
 // The data behind the home's „გააგრძელე“ (nextStep.ts says what it shows): ONE listener on my students/{uid} record (the
-// learning mode's parts, their counts, the AI lesson's days), my classes' timetables, the book place this phone remembers.
+// learning mode's parts, their counts, the AI lesson's days), my classes' timetables.
 // Names come from the chant books' index once it is here (it loads a moment after the first screen) and, for a song, from
 // the songs' list loaded only then — nothing heavy joins the home's first load.
 
@@ -62,15 +60,6 @@ const lessonMinutes = (): 5 | 10 => { try { return localStorage.getItem('sg-ai-l
 /** a chant's name without the trailing marks of the book's title (as utils/pearls chantName) */
 const plainName = (title: string) => title.replace(/[\s;:,.]+$/, '');
 
-/** The book read last on this phone, with the steps that open its contents and then the chapter (as the shelf's card). */
-const bookPlace = () => {
-  const last = lastReading();
-  if (!last) return null;
-  const id = last.shelf === 'book' ? 'dzveli' : last.steps[1].split(':')[1];
-  const title = id === 'dzveli' ? 'საღმრთო ისტორია' : BOOKS.find(b => b.id === id)?.title;
-  return title ? { title, n: last.n, steps: last.steps } : null;
-};
-
 export const useNextStep = (): { step: NextStep | null; go: () => void; learnPiece: string | null; learnDone: () => void } => {
   const { user } = useAuth();
   const access = useAccess();
@@ -103,7 +92,6 @@ export const useNextStep = (): { step: NextStep | null; go: () => void; learnPie
   };
 
   const lesson = user && access.can('classes') ? lessonSoon(classes, now) : null;
-  const book = access.section('biblioteka') === 'open' ? bookPlace() : null;
   const aiOn = !!user && access.on('aiTeacher');
   const galobaOpen = access.section('galoba') === 'open';
 
@@ -116,7 +104,7 @@ export const useNextStep = (): { step: NextStep | null; go: () => void; learnPie
       galobaOpen,
       reviews,
       recent,
-      book: book && { title: book.title, n: book.n },
+      book: null, // the library's books went on 2026-12-11
       nameOf,
     });
   const chosen = picked === 'wait' ? null : picked;
@@ -129,13 +117,7 @@ export const useNextStep = (): { step: NextStep | null; go: () => void; learnPie
       case 'ai': openAiLesson(); return;
       case 'review':
       case 'learn': if (chosen.piece) setLearnPiece(chosen.piece); return;
-      case 'book':
-        if (!book) return;
-        // two steps, the contents and then the chapter, so „უკან“ from the chapter shows the contents (as the shelf's card)
-        navigateTo('biblioteka');
-        openMapItem(book.steps[0]);
-        window.setTimeout(() => openMapItem(book.steps[1]), 0);
-        return;
+      case 'book': return;
     }
   };
 

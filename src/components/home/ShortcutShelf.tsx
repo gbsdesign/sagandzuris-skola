@@ -4,7 +4,6 @@ import { useAuth, useChants, useNavigation } from '../../context';
 import { useNotes } from '../../context/NotesContext';
 import { dayKey } from '../../utils/habitsWeek';
 import { openChurchCalendar, todayIso } from '../../data/churchCalendar';
-import { openSaintLife } from '../../data/saintLives';
 import { MORNING_EVENING } from '../../data/prayers';
 import { HabitMenu } from '../../data/habitsAndManera';
 import { HabitPrayerMenu, singlePrayerOf } from '../views/HabitPrayerMenu';
@@ -110,20 +109,8 @@ export const useOpenShortcut = () => {
         return;
       }
       case 'song': requestOpen('simghera', ref); navigateTo('simghera'); return;
-      case 'ancestor': requestOpen('tsinaprebi', ref); navigateTo('tsinaprebi'); return;
-      case 'life': openSaintLife(ref); return;
-      case 'feast': {
-        // the feast's next day (this year or the next) in the church calendar
-        const [gi, fi] = ref.split(':').map(Number);
-        import('../../data/library/feasts').then(({ FEAST_GROUPS, feastDates }) => {
-          const f = FEAST_GROUPS[gi]?.feasts[fi];
-          const today = todayIso();
-          const year = Number(today.slice(0, 4));
-          const next = f && [...feastDates(f, year), ...feastDates(f, year + 1)].filter(d => d >= today).sort()[0];
-          openChurchCalendar(next || undefined);
-        }).catch(() => openChurchCalendar());
-        return;
-      }
+      // the ancestors, saints' lives and feasts left the library on 2026-12-11: an old button opens the church calendar
+      case 'ancestor': case 'life': case 'feast': openChurchCalendar(); return;
       case 'page': navigateTo(ref as 'abituri' | 'messages' | 'admin'); return;
       // an old teacher-panel button: the panel is gone, its parts live on the class page
       case 'teacher': if (classes[0]) openClass(classes[0].id); else navigateTo('class'); return;

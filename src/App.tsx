@@ -63,7 +63,6 @@ const MkitkheHost = React.lazy(() => import('./pages/v2/mkitkhe/MkitkheHost').th
 const later = <T extends string>(load: () => Promise<Record<T, React.ComponentType<any>>>, name: T) =>
   React.lazy(() => load().then(m => ({ default: m[name] })));
 const AppLinks = later(() => import('./components/app/AppLinks'), 'AppLinks');
-const SaintLifeOverlay = later(() => import('./components/saints/SaintLifeOverlay'), 'SaintLifeOverlay');
 const FirstMeeting = later(() => import('./components/onboarding/FirstMeeting'), 'FirstMeeting');
 const KanonGate = later(() => import('./components/psalter/KanonGate'), 'KanonGate');
 const KanonGateV2 = later(() => import('./pages/v2/psalmuni/KanonGate'), 'KanonGateV2');
@@ -394,10 +393,6 @@ function AppContent() {
         <Suspense fallback={null}><FirstMeeting /></Suspense>
       </ErrorBoundary>
 
-      {/* a saint's life, opened from that card, the calendar or the library */}
-      <ErrorBoundary>
-        <Suspense fallback={null}><SaintLifeOverlay /></Suspense>
-      </ErrorBoundary>
 
       {/* the one search over the whole app (header button, the home field, "/" or Ctrl+K) */}
       <ErrorBoundary>

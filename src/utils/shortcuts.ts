@@ -56,9 +56,8 @@ export const SPECIALS: Record<string, string> = {
 /** The name shown for a chant list. The list „კატავასიები“ keeps its old spelling as a stored key (home buttons, class programs) — show the right one. */
 export const serviceName = (service: string): string => (service === 'კატაბასიები' ? 'კატავასიები' : service);
 export const SERVICES = ['წირვა', 'მწუხრი', 'ცისკარი', 'სადღესასწაულო', 'მარხვანი', 'ზატიკი', 'პანაშვიდი', 'ჯვრისწერა', 'ხელდასხმა', 'პარაკლისი', 'მომიხსენენი', 'ძლისპირები', 'კატაბასიები', 'დასადებლები'] as const;
-export const LIBRARY_SHORT: Record<string, string> = {
-  book: 'საღმრთო ისტორია', feasts: 'დღესასწაულები', lives: 'წმიდანთა ცხოვრება', prayers: 'ლოცვანი', sasuliero: 'სასულიერო წიგნები', patriarq: 'საპატრიარქოს ბიბლიოთეკა',
-};
+// since 2026-12-11 the library keeps only ლოცვანი of its books: an old button to a book, a life or a feast shows no more
+export const LIBRARY_SHORT: Record<string, string> = { prayers: 'ლოცვანი' };
 export const PAGES: Record<string, string> = { abituri: 'აბიტურიენტს', messages: 'მიმოწერა', admin: 'ადმინის პანელი' };
 export const TEACHER_TABS: Record<string, string> = {
   students: 'კლასი', assignments: 'სასწავლო პროგრამა',
@@ -118,8 +117,10 @@ export const shortcutLabel = (id: string): { label: string; sub?: string } | nul
     case 'library':
       if (ref.includes(':')) return LIBRARY_SHORT[ref.split(':')[0]] ? carried(id) : null;
       return LIBRARY_SHORT[ref] ? { label: LIBRARY_SHORT[ref], sub: 'ბიბლიოთეკა' } : null;
-    case 'chantof': case 'song': case 'ancestor': case 'feast': case 'life':
+    case 'chantof': case 'song':
       return carried(id);
+    // the ancestors, the saints' lives and the feasts left the app with the library's books (2026-12-11)
+    case 'ancestor': case 'feast': case 'life': return null;
     case 'page': return PAGES[ref] ? { label: PAGES[ref] } : null;
     case 'teacher': {
       const tab = OLD_TEACHER_TABS[ref] || ref;
