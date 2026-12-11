@@ -617,7 +617,7 @@ html.sg-new .sg-lib-auto > span > button[aria-haspopup] svg { width: 20px; heigh
    re-encoded or tinted; the words and icons light with a soft dark shadow so they read on the red */
 /* a soft dusk laid OVER the red leather (2026-12-11, the user: „ძაან მკვეთრი წითელია … ბინდი გადაეკრას … პიქსელებში არ ჩაერიო“):
    a see-through dark layer drawn by the browser on top — the file itself stays exactly as he sent it */
-:root { --sg-leather-dusk: rgb(38 20 20 / 0.42); }
+:root { --sg-leather-dusk: rgb(150 125 118 / 0.55); }
 /* the top bars (the computer's and the phone's) on the same leather and dusk */
 .sg-leather-bar {
   background: linear-gradient(var(--sg-leather-dusk), var(--sg-leather-dusk)),
