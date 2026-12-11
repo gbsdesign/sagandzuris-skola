@@ -50,10 +50,10 @@ const INK: Record<string, string> = {
   'bg-sea': 'text-sea', 'bg-plum': 'text-plum', 'bg-clay': 'text-clay',
 };
 
-/** a section's mark: its icon in the section's colour, straight on the parchment */
-const Glyph: React.FC<{ tile: HomeTile; size: 'lg' | 'md' | 'sm' }> = ({ tile, size }) => (
+/** a section's mark: its icon in the section's colour on the parchment, light on the red leather */
+const Glyph: React.FC<{ tile: HomeTile; size: 'lg' | 'md' | 'sm'; light?: boolean }> = ({ tile, size, light }) => (
   <span aria-hidden="true" className={cx(
-    'relative flex shrink-0 items-center justify-center', tile.soon ? 'text-mut' : INK[tile.tone] ?? 'text-wine',
+    'relative flex shrink-0 items-center justify-center', light ? '' : tile.soon ? 'text-mut' : INK[tile.tone] ?? 'text-wine',
     size === 'lg' ? 'size-13 [&_svg]:size-[26px]' : size === 'md' ? 'size-11 [&_svg]:size-[22px]' : 'size-11 [&_svg]:size-5',
   )}>
     <tile.Icon strokeWidth={2} className="relative" />
@@ -61,15 +61,16 @@ const Glyph: React.FC<{ tile: HomeTile; size: 'lg' | 'md' | 'sm' }> = ({ tile, s
 );
 
 /** one of გალობა · სიმღერა · ლოცვანი: the mark above, the name at the foot, the section's icon faint and large in the corner */
+// the buttons lie on the user's red leather with its crosses (2026-12-11, „ღილაკების უკან ფონიც ეგ“), the words and icons light
 const MainTile: React.FC<{ tile: HomeTile; tall?: boolean; className?: string; style?: React.CSSProperties }> = ({ tile, tall, className, style }) => (
   <Press onClick={tile.onOpen} style={style} className={cx(
-    'sg-up sg-paper-card group relative isolate flex cursor-pointer flex-col items-start justify-between gap-3 overflow-hidden rounded-card p-4 text-left select-none',
+    'sg-up sg-leather-card group relative isolate flex cursor-pointer flex-col items-start justify-between gap-3 overflow-hidden rounded-card p-4 text-left select-none',
     'transition active:scale-[0.97]', tall ? 'min-h-[204px]' : 'min-h-[97px] p-3.5', FOCUS, className,
   )}>
-    <Glyph tile={tile} size={tall ? 'lg' : 'md'} />
+    <Glyph tile={tile} size={tall ? 'lg' : 'md'} light />
     <span className="flex flex-col">
-      <span className={cx('leading-tight font-bold tracking-[-0.01em]', tall ? 'text-title' : 'text-lead', tile.soon ? 'text-mut' : 'text-ink')}>{tile.word}</span>
-      {tile.soon && <span className="text-cap leading-tight font-semibold text-mut">მალე</span>}
+      <span className={cx('leading-tight font-bold tracking-[-0.01em]', tall ? 'text-title' : 'text-lead', tile.soon && 'opacity-75')}>{tile.word}</span>
+      {tile.soon && <span className="text-cap leading-tight font-semibold opacity-75">მალე</span>}
     </span>
   </Press>
 );
@@ -161,15 +162,15 @@ export const HomeV2View: React.FC<HomeV2ViewProps> = ({ saying, lesson, main, mo
     {more.length > 0 && (
       <section aria-label="სხვა განყოფილებები" className="sg-up flex flex-col gap-2 pt-1" style={rise(5)}>
         <h2 className="sg-photo-text m-0 px-2 text-meta font-semibold text-mut">სხვა განყოფილებები</h2>
-        <div className="sg-paper-card grid grid-cols-4 gap-y-1 overflow-hidden rounded-card p-1.5">
+        <div className="sg-leather-card grid grid-cols-4 gap-y-1 overflow-hidden rounded-card p-1.5">
           {more.map(t => (
             <Press key={t.id} onClick={t.onOpen} className={cx(
               'flex min-h-[90px] cursor-pointer flex-col items-center justify-start gap-1.5 rounded-tile pt-2.5 pb-2 text-center select-none',
               'transition active:scale-95', FOCUS_IN,
             )}>
-              <Glyph tile={t} size="sm" />
-              <span className={cx('text-cap leading-tight font-semibold hyphens-manual', t.soon ? 'text-mut' : 'text-ink')}>{soft(t.word)}</span>
-              {t.soon && <span className="-mt-1 text-cap leading-tight text-mut">მალე</span>}
+              <Glyph tile={t} size="sm" light />
+              <span className={cx('text-cap leading-tight font-semibold hyphens-manual', t.soon && 'opacity-75')}>{soft(t.word)}</span>
+              {t.soon && <span className="-mt-1 text-cap leading-tight opacity-75">მალე</span>}
             </Press>
           ))}
         </div>
